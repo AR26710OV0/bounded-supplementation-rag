@@ -1,0 +1,17 @@
+# Tested on Python 3.11 (Windows 11 and Ubuntu 22.04).
+# Retrieval / table reproduction needs only numpy, scipy, jieba, opencc, rank-bm25.
+# The generation experiments additionally need torch, transformers and
+# sentence-transformers; install the CPU wheel of torch with:
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+
+numpy==2.4.6
+scipy==1.17.1
+jieba==0.42.1
+opencc-python-reimplemented==0.1.7
+rank-bm25==0.2.2
+matplotlib==3.10.6
+
+# Optional: only for experiments/e2_e4_generation and model-backed reruns
+torch==2.15.0
+transformers==5.24.1
+sentence-transformers==6.3.0

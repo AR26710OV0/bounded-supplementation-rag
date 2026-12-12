@@ -1,0 +1,72 @@
+{
+  "dataset": "272",
+  "split": "test",
+  "depth": 20,
+  "n_all": 272,
+  "n_answerable": 227,
+  "n_insufficient": 45,
+  "arms": {
+    "a": {
+      "full_hit5": 86.8,
+      "full_hit1": 57.7,
+      "page_recall5": 86.8,
+      "mrr5": 0.6895
+    },
+    "b": {
+      "full_hit5": 90.7,
+      "full_hit1": 58.1,
+      "page_recall5": 90.7,
+      "mrr5": 0.709
+    }
+  },
+  "pool_full_hit": 97.8,
+  "flips": {
+    "improved_b_only": 15,
+    "regressed_a_only": 6,
+    "both_hit": 191,
+    "both_miss": 15,
+    "delta_pp": 3.9
+  },
+  "mcnemar_exact_p": 0.078354,
+  "bootstrap_95ci_delta_pp": [
+    0.0,
+    7.9
+  ],
+  "by_task_type": {
+    "事实核查": {
+      "n": 177,
+      "a_hit5": 84.7,
+      "b_hit5": 89.3,
+      "improved": 13,
+      "regressed": 5
+    },
+    "风险线索": {
+      "n": 50,
+      "a_hit5": 94.0,
+      "b_hit5": 96.0,
+      "improved": 2,
+      "regressed": 1
+    }
+  },
+  "by_answerability": {
+    "initial": {
+      "n": 115,
+      "n_with_gold": 115,
+      "a_hit5": 80.9,
+      "b_hit5": 86.1
+    },
+    "insufficient": {
+      "n": 45,
+      "n_with_gold": 0,
+      "a_hit5": 0.0,
+      "b_hit5": 0.0
+    },
+    "supplement": {
+      "n": 112,
+      "n_with_gold": 112,
+      "a_hit5": 92.9,
+      "b_hit5": 95.5
+    }
+  },
+  "elapsed_s": 2380.7
+}

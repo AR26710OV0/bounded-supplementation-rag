@@ -1,0 +1,2 @@
+# Store bytes exactly as committed so that SHA256SUMS.txt stays valid on every OS.
+* -text

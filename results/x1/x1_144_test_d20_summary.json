@@ -1,0 +1,60 @@
+{
+  "dataset": "144",
+  "split": "test",
+  "depth": 20,
+  "n_all": 144,
+  "n_answerable": 144,
+  "n_insufficient": 0,
+  "arms": {
+    "a": {
+      "full_hit5": 25.0,
+      "full_hit1": 4.2,
+      "page_recall5": 52.5,
+      "mrr5": 0.6156
+    },
+    "b": {
+      "full_hit5": 33.3,
+      "full_hit1": 3.5,
+      "page_recall5": 61.1,
+      "mrr5": 0.6816
+    }
+  },
+  "pool_full_hit": 54.2,
+  "flips": {
+    "improved_b_only": 19,
+    "regressed_a_only": 7,
+    "both_hit": 29,
+    "both_miss": 89,
+    "delta_pp": 8.3
+  },
+  "mcnemar_exact_p": 0.028959,
+  "bootstrap_95ci_delta_pp": [
+    1.4,
+    15.3
+  ],
+  "by_task_type": {
+    "事实核查": {
+      "n": 52,
+      "a_hit5": 25.0,
+      "b_hit5": 38.5,
+      "improved": 9,
+      "regressed": 2
+    },
+    "风险线索": {
+      "n": 92,
+      "a_hit5": 25.0,
+      "b_hit5": 30.4,
+      "improved": 10,
+      "regressed": 5
+    }
+  },
+  "by_answerability": {
+    "answerable": {
+      "n": 144,
+      "n_with_gold": 144,
+      "a_hit5": 25.0,
+      "b_hit5": 33.3
+    }
+  },
+  "elapsed_s": 1137.2
+}

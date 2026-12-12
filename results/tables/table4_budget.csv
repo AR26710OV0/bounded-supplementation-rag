@@ -1,0 +1,4 @@
+﻿Budget,EAcc %,ErrIns %,Answer rounds,Generation calls,Interface calls (paper),Provenance
+No supplementation,30.8,2.2,1.0,1.0,1.0,interface calls: reference
+At most one round,52.0,4.4,1.46,1.46,2.01,interface calls: reference
+At most two rounds (M4),52.9,4.4,1.56,1.56,2.11,interface calls: reference

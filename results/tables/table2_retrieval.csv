@@ -1,0 +1,5 @@
+﻿Method,Recall@5,Recall@10,nDCG@5,Full-group hit@5
+R1 BM25,0.872,0.93,0.723,0.872
+R2 vector only,0.714,0.775,0.576,0.714
+R3 keyword rules,0.833,0.907,0.671,0.833
+R4 fusion (this paper),0.846,0.916,0.695,0.846

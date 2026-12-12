@@ -1,0 +1,257 @@
+{
+ "meta": {
+  "raw": "results/x3/raw_per_question.jsonl",
+  "n_rows": 1088,
+  "n_questions": 272,
+  "seed": 20261208,
+  "bootstrap_n": 10000,
+  "note": "主指标 272 题总体 EAcc；分层按 D04 answerability；M4 两臂使用 m4fix 千分位修复（见预注册卡修订 1）"
+ },
+ "overall": {
+  "M1+_fused": {
+   "n": 272,
+   "eacc": 0.6838,
+   "refusal_rate": 0.2794,
+   "mean_calls": 1.0,
+   "mean_ctx_n": 7.68,
+   "gold_recall": 0.8987,
+   "mean_latency_s": 0.5
+  },
+  "M1+_bm25": {
+   "n": 272,
+   "eacc": 0.6507,
+   "refusal_rate": 0.2831,
+   "mean_calls": 1.0,
+   "mean_ctx_n": 7.96,
+   "gold_recall": 0.8899,
+   "mean_latency_s": 6.2
+  },
+  "M4_fused": {
+   "n": 272,
+   "eacc": 0.6471,
+   "refusal_rate": 0.261,
+   "mean_calls": 1.65,
+   "mean_ctx_n": 7.86,
+   "gold_recall": 0.7621,
+   "mean_latency_s": 0.5
+  },
+  "M4_bm25": {
+   "n": 272,
+   "eacc": 0.6618,
+   "refusal_rate": 0.2463,
+   "mean_calls": 1.64,
+   "mean_ctx_n": 7.97,
+   "gold_recall": 0.8106,
+   "mean_latency_s": 7.8
+  }
+ },
+ "main_comparisons": {
+  "M1+_bm25_minus_M1+_fused": {
+   "n": 272,
+   "eacc_A": 0.6838,
+   "eacc_B": 0.6507,
+   "diff_B_minus_A_pp": -3.31,
+   "mcnemar": {
+    "b_only_B_correct": 5,
+    "c_only_A_correct": 14,
+    "p": 0.063568
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": -0.0331,
+    "ci95": [
+     -0.0662,
+     -0.0037
+    ]
+   },
+   "holm_p": 0.190704
+  },
+  "M4_bm25_minus_M4_fused": {
+   "n": 272,
+   "eacc_A": 0.6471,
+   "eacc_B": 0.6618,
+   "diff_B_minus_A_pp": 1.47,
+   "mcnemar": {
+    "b_only_B_correct": 16,
+    "c_only_A_correct": 12,
+    "p": 0.571588
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": 0.0147,
+    "ci95": [
+     -0.0221,
+     0.0515
+    ]
+   },
+   "holm_p": 0.571588
+  },
+  "M4_fused_minus_M1+_fused": {
+   "n": 272,
+   "eacc_A": 0.6838,
+   "eacc_B": 0.6471,
+   "diff_B_minus_A_pp": -3.68,
+   "mcnemar": {
+    "b_only_B_correct": 11,
+    "c_only_A_correct": 21,
+    "p": 0.110184
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": -0.0368,
+    "ci95": [
+     -0.0772,
+     0.0037
+    ]
+   },
+   "holm_p": 0.220368
+  }
+ },
+ "layer_comparisons": {
+  "初始可回答": {
+   "M1+_bm25_minus_M1+_fused": {
+    "n": 115,
+    "eacc_A": 0.6087,
+    "eacc_B": 0.5565,
+    "diff_B_minus_A_pp": -5.22,
+    "mcnemar": {
+     "b_only_B_correct": 1,
+     "c_only_A_correct": 7,
+     "p": 0.070312
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": -0.0522,
+     "ci95": [
+      -0.1043,
+      -0.0087
+     ]
+    }
+   },
+   "M4_bm25_minus_M4_fused": {
+    "n": 115,
+    "eacc_A": 0.6087,
+    "eacc_B": 0.6348,
+    "diff_B_minus_A_pp": 2.61,
+    "mcnemar": {
+     "b_only_B_correct": 5,
+     "c_only_A_correct": 2,
+     "p": 0.453125
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0261,
+     "ci95": [
+      -0.0174,
+      0.0696
+     ]
+    }
+   }
+  },
+  "补证后可回答": {
+   "M1+_bm25_minus_M1+_fused": {
+    "n": 112,
+    "eacc_A": 0.6429,
+    "eacc_B": 0.6071,
+    "diff_B_minus_A_pp": -3.57,
+    "mcnemar": {
+     "b_only_B_correct": 3,
+     "c_only_A_correct": 7,
+     "p": 0.34375
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": -0.0361,
+     "ci95": [
+      -0.0893,
+      0.0179
+     ]
+    }
+   },
+   "M4_bm25_minus_M4_fused": {
+    "n": 112,
+    "eacc_A": 0.5625,
+    "eacc_B": 0.5625,
+    "diff_B_minus_A_pp": 0.0,
+    "mcnemar": {
+     "b_only_B_correct": 9,
+     "c_only_A_correct": 9,
+     "p": 1.0
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0002,
+     "ci95": [
+      -0.0714,
+      0.0714
+     ]
+    }
+   }
+  },
+  "证据不足": {
+   "M1+_bm25_minus_M1+_fused": {
+    "n": 45,
+    "eacc_A": 0.9778,
+    "eacc_B": 1.0,
+    "diff_B_minus_A_pp": 2.22,
+    "mcnemar": {
+     "b_only_B_correct": 1,
+     "c_only_A_correct": 0,
+     "p": 1.0
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0221,
+     "ci95": [
+      0.0,
+      0.0667
+     ]
+    }
+   },
+   "M4_bm25_minus_M4_fused": {
+    "n": 45,
+    "eacc_A": 0.9556,
+    "eacc_B": 0.9778,
+    "diff_B_minus_A_pp": 2.22,
+    "mcnemar": {
+     "b_only_B_correct": 2,
+     "c_only_A_correct": 1,
+     "p": 1.0
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0228,
+     "ci95": [
+      -0.0444,
+      0.1111
+     ]
+    }
+   }
+  }
+ },
+ "fail_profile": {
+  "M1+_fused": {
+   "eacc": 0.6838,
+   "refusal": 76,
+   "rejected_all": 0,
+   "answered_wrong": 54,
+   "empty_ctx": 0,
+   "gold_miss": 23
+  },
+  "M1+_bm25": {
+   "eacc": 0.6507,
+   "refusal": 77,
+   "rejected_all": 0,
+   "answered_wrong": 63,
+   "empty_ctx": 0,
+   "gold_miss": 25
+  },
+  "M4_fused": {
+   "eacc": 0.6471,
+   "refusal": 71,
+   "rejected_all": 4,
+   "answered_wrong": 67,
+   "empty_ctx": 0,
+   "gold_miss": 54
+  },
+  "M4_bm25": {
+   "eacc": 0.6618,
+   "refusal": 67,
+   "rejected_all": 3,
+   "answered_wrong": 67,
+   "empty_ctx": 0,
+   "gold_miss": 43
+  }
+ }
+}

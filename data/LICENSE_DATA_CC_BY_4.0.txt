@@ -1,0 +1,23 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The dataset files in this directory — questions, gold claims, normalised
+passages, manifests, prediction/annotation records and documentation — are made
+available under CC BY 4.0. The full legal text is at:
+
+    https://creativecommons.org/licenses/by/4.0/legalcode
+
+Suggested attribution (anonymous during review):
+
+    Anonymous Authors. Bounded-Supplementation RAG for Risk Analysis of Science
+    and Technology Innovation Enterprises: dataset and code release.
+    Science Data Bank, 2026. DOI: 10.57760/sciencedb.01d8g. CC BY 4.0.
+
+The archived release at the DOI above is the authoritative version. Files here
+were normalised for anonymous review: local build paths were replaced with
+relative paths and author-identifying metadata was removed. Numeric content,
+questions, gold claims and passage text are unchanged.
+
+Copyright in the original public disclosures (listed-company announcements,
+annual reports, brokerage research and media reports) remains with the original
+publishers or rights holders. This licence does not alter that status; reuse of
+those documents is subject to their publishers' terms.

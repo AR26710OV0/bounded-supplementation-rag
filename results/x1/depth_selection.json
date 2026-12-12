@@ -1,0 +1,26 @@
+{
+  "selected_depth": 20,
+  "selection_data": "272题 split=dev，35道有金标题（另有10道 insufficient 不计分）",
+  "rule": "先按 B 臂 FullHit@5 取高者；2026-12-08 13:10 补充：若 depth=20 的 PoolFullHit=100% 且 B@20 与 B@50 相差不超过1题，则取 depth=20。",
+  "depth_20": {
+    "n_answerable": 35,
+    "a_full_hit5": 62.9,
+    "b_full_hit5": 54.3,
+    "b_full_hit1": 37.1,
+    "pool_full_hit": 100.0,
+    "improved_b_only": 1,
+    "regressed_a_only": 4,
+    "mcnemar_p": 0.375
+  },
+  "depth_50": {
+    "n_answerable": 35,
+    "a_full_hit5": 62.9,
+    "b_full_hit5": 51.4,
+    "b_full_hit1": 37.1,
+    "pool_full_hit": 100.0,
+    "improved_b_only": 1,
+    "regressed_a_only": 5,
+    "mcnemar_p": 0.21875
+  },
+  "decision_note": "depth=20 与 50 的候选池上界都为100%，B@20 比 B@50 高1题（54.3% vs 51.4%），按规则取20。dev 全部是 bsms 长页文档，不能外推到测试企业；测试集只跑一次。"
+}

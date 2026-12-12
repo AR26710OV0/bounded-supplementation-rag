@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or the released data, please cite the archived dataset release and the accompanying article."
+title: "Bounded-Supplementation RAG for Risk Analysis of Science and Technology Innovation Enterprises: code and data release"
+type: software
+authors:
+  - name: "Anonymous Authors"
+version: 1.0.0
+date-released: 2026-12-12
+license: MIT
+abstract: >-
+  Reference implementation and frozen evaluation data for a citation-constrained,
+  gap-driven bounded supplementation pipeline over multi-source public disclosures
+  of nine science and technology innovation enterprises. The repository reproduces
+  Tables 2-6 and the two schematic figures of the accompanying manuscript.
+identifiers:
+  - type: doi
+    value: 10.57760/sciencedb.01d8g
+    description: "Archived dataset release (ScienceDB), CC BY 4.0"
+keywords:
+  - retrieval-augmented generation
+  - citation constraint
+  - evidence tracing
+  - enterprise risk analysis
+  - reproducible evaluation

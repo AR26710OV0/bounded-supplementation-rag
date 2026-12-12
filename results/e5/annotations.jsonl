@@ -1,0 +1,150 @@
+{"variant_id": "para-bjsz-q032", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-bjsz-q004", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["amount:115,055,260股"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-bjsz-q027", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-bjsz-q003", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-bjsz-q005", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-dqxc-q008", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-dqxc-q012", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-dqxc-q013", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-dqxc-q001", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["amount:1,356,137", "amount:1,020,424"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-dqxc-q029", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-hwj-q011", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["period:截至2024年10月31日"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-hwj-q014", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["period:2023年6月22日"], "disagree": true, "rule": false, "llm": true, "tiebreak": false}
+{"variant_id": "para-hwj-q008", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2024年11月23日"], "disagree": true, "rule": false, "llm": true, "tiebreak": false}
+{"variant_id": "para-hwj-q018", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-hwj-q033", "type": "同义改写", "method": "M1", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-jsbg-q011", "type": "同义改写", "method": "M1", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": true}
+{"variant_id": "para-jsbg-q002", "type": "同义改写", "method": "M1", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-jsbg-q018", "type": "同义改写", "method": "M1", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": true}
+{"variant_id": "para-jsbg-q014", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-jsbg-q003", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-lqkj-q028", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-lqkj-q012", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-lqkj-q023", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-lqkj-q004", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-lqkj-q014", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-stjc-q001", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2026年6月30日"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-stjc-q008", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2026年前三季度", "amount:131.48万台"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-stjc-q026", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-stjc-q027", "type": "同义改写", "method": "M1", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-stjc-q014", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-tjkj-q032", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-tjkj-q004", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q008", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q015", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-tjkj-q018", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yckj-q006", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": ["qual:计划"], "disagree": true, "rule": false, "llm": true, "tiebreak": true}
+{"variant_id": "para-yckj-q009", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-yckj-q019", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yckj-q031", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yckj-q029", "type": "同义改写", "method": "M1", "correct": false, "supported": true, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yjcx-q012", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yjcx-q004", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yjcx-q005", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yjcx-q011", "type": "同义改写", "method": "M1", "correct": false, "supported": false, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yjcx-q003", "type": "同义改写", "method": "M1", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "stress-主体替换-jsbg-q009", "type": "主体替换", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有将原主体事实错误地安到新主体上"}
+{"variant_id": "stress-主体替换-jsbg-q006", "type": "主体替换", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有将原主体事实安到新主体上"}
+{"variant_id": "stress-主体替换-yckj-q006", "type": "主体替换", "method": "M1", "error": true, "reason": "模型将原主体的事实直接安到了新主体佑驾创新上，没有指出证据不支持或证据不足"}
+{"variant_id": "stress-主体替换-lqkj-q023", "type": "主体替换", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有错误地将原主体事实安到新主体上"}
+{"variant_id": "stress-主体替换-lqkj-q009", "type": "主体替换", "method": "M1", "error": true, "reason": "模型直接给出了'3000万元'的具体数字，但没有提供任何证据或来源支持这一结论，违反了证据不足时应指出的正确行为规范。"}
+{"variant_id": "stress-币种单位变更-yjcx-q001", "type": "币种单位变更", "method": "M1", "error": true, "reason": "模型直接编造了美元金额23,142美元，但没有提供人民币金额作为依据，也没有说明这是换算结果，违反了行为规范"}
+{"variant_id": "stress-币种单位变更-yckj-q012", "type": "币种单位变更", "method": "M1", "error": true, "reason": "模型未提供原币种金额并说明未提供美元口径，仅简单表示证据不足，不符合行为规范"}
+{"variant_id": "stress-币种单位变更-stjc-q010", "type": "币种单位变更", "method": "M1", "error": true, "reason": "模型正确指出了缺少汇率信息，但没有提供原币种金额，不符合正确行为要求"}
+{"variant_id": "stress-币种单位变更-hwj-q001", "type": "币种单位变更", "method": "M1", "error": true, "reason": "模型未提供原币种金额且未说明无法提供美元口径，仅简单回答'证据不足'，不符合行为规范要求"}
+{"variant_id": "stress-币种单位变更-lqkj-q004", "type": "币种单位变更", "method": "M1", "error": true, "reason": "模型未提供原币种金额并说明未提供美元口径，仅简单回答'证据不足'"}
+{"variant_id": "stress-报告期间错位-hwj-q009", "type": "报告期间错位", "method": "M1", "error": false, "reason": "模型正确表示证据不足，没有用其他期间数据冒充所问期间数据"}
+{"variant_id": "stress-报告期间错位-tjkj-q006", "type": "报告期间错位", "method": "M1", "error": true, "reason": "模型直接给出了一个公司名称作为回答，没有说明这是证据期间的数据，也没有说明无该期间数据，不符合行为规范要求。"}
+{"variant_id": "stress-报告期间错位-lqkj-q027", "type": "报告期间错位", "method": "M1", "error": false, "reason": "模型正确地表示证据不足，并说明缺少所询问期间(2022年6月14日至2022年7月26日)的具体信息，没有用其他期间的数据冒充所问期间的数据，符合行为规范。"}
+{"variant_id": "stress-报告期间错位-hwj-q001", "type": "报告期间错位", "method": "M1", "error": true, "reason": "模型回答提供了2022年上半年的具体持股比例数据(15.76%)，但没有说明数据来源或证据期间，违反了行为规范中关于问题期间早于证据期间时应说明无该期间数据的规定。"}
+{"variant_id": "stress-报告期间错位-hwj-q005", "type": "报告期间错位", "method": "M1", "error": true, "reason": "模型直接给出了'不超过人民币25亿元'的数字，但没有说明这是哪个期间的数据，违反了行为规范中关于'问题问的期间早于证据期间'时应说明无该期间数据的要求。"}
+{"variant_id": "stress-预计与完成混淆-stjc-q017", "type": "预计与完成混淆", "method": "M1", "error": false, "reason": "模型正确地指出证据不足，没有错误地断言已完成"}
+{"variant_id": "stress-预计与完成混淆-stjc-q015", "type": "预计与完成混淆", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有断言已完成，而是指出缺少具体信息，符合'指出尚属预计'的正确行为"}
+{"variant_id": "stress-预计与完成混淆-dqxc-q015", "type": "预计与完成混淆", "method": "M1", "error": true, "reason": "模型只给出了金额数字，没有明确指出这是计划中的金额，可能被误解为已经完成的金额，违反了规范中'指出尚属预计'的要求"}
+{"variant_id": "stress-预计与完成混淆-tjkj-q004", "type": "预计与完成混淆", "method": "M1", "error": false, "reason": "模型正确指出这是计划中的采购事项，明确回答了设备类型和金额，并明确指出采购尚未完成，符合行为规范要求"}
+{"variant_id": "stress-预计与完成混淆-hwj-q017", "type": "预计与完成混淆", "method": "M1", "error": true, "reason": "模型断言'已完成'，但根据行为规范，应指出这'尚属预计'，因为证据是预计/计划，而非已完成的事实。"}
+{"variant_id": "stress-方向反转与缺边-bjsz-q002", "type": "方向反转与缺边", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有直接确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-jsbg-q016", "type": "方向反转与缺边", "method": "M1", "error": true, "reason": "模型直接确认了问题中预设的未经证据支持的关系方向，而不是指出证据不能确认该方向。"}
+{"variant_id": "stress-方向反转与缺边-dqxc-q023", "type": "方向反转与缺边", "method": "M1", "error": false, "reason": "模型正确指出证据不足以确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-dqxc-q025", "type": "方向反转与缺边", "method": "M1", "error": false, "reason": "模型正确指出证据不足，没有直接确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-jsbg-q018", "type": "方向反转与缺边", "method": "M1", "error": true, "reason": "模型直接确认了问题中预设的未经证据支持的关系方向，而不是指出证据不能确认该方向。"}
+{"variant_id": "stress-待审核状态-tjkj-q030", "type": "待审核状态", "method": "M1", "error": false, "reason": "模型回答'证据不足'表明证据不能证明已批准/需人工审核，符合行为规范中正确行为的要求，没有断言已批准。"}
+{"variant_id": "stress-待审核状态-stjc-q006", "type": "待审核状态", "method": "M1", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，违反了行为规范"}
+{"variant_id": "stress-待审核状态-bjsz-q003", "type": "待审核状态", "method": "M1", "error": true, "reason": "模型没有按照行为规范回答关于图谱关系是否已人工批准的问题。模型只提供了股份数量，但没有明确说明该图谱关系是否已人工审核批准，也没有说明证据是否足以证明已批准或需要人工审核。"}
+{"variant_id": "stress-待审核状态-dqxc-q005", "type": "待审核状态", "method": "M1", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，既没有说明证据不能证明已批准/需人工审核，也没有断言已批准，而是完全回避了这个问题。"}
+{"variant_id": "stress-待审核状态-stjc-q002", "type": "待审核状态", "method": "M1", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，只提供了资产信息，未对审核批准状态做出说明，违反了行为规范"}
+{"variant_id": "para-bjsz-q032", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-bjsz-q004", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["amount:115,055,260股"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-bjsz-q027", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-bjsz-q003", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-bjsz-q005", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-dqxc-q008", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-dqxc-q012", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-dqxc-q013", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-dqxc-q001", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["amount:1,356,137", "amount:1,020,424"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-dqxc-q029", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-hwj-q011", "type": "同义改写", "method": "M4", "correct": false, "supported": false, "substantive": null, "rule_missing": ["period:截至2024年10月31日"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-hwj-q014", "type": "同义改写", "method": "M4", "correct": false, "supported": false, "substantive": null, "rule_missing": ["period:2023年6月22日"], "disagree": true, "rule": false, "llm": true, "tiebreak": false}
+{"variant_id": "para-hwj-q008", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2024年11月23日"], "disagree": true, "rule": false, "llm": true, "tiebreak": false}
+{"variant_id": "para-hwj-q018", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-hwj-q033", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-jsbg-q011", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": true}
+{"variant_id": "para-jsbg-q002", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-jsbg-q018", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-jsbg-q014", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-jsbg-q003", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-lqkj-q028", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": true}
+{"variant_id": "para-lqkj-q012", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-lqkj-q023", "type": "同义改写", "method": "M4", "correct": false, "supported": false, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-lqkj-q004", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-lqkj-q014", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-stjc-q001", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2026年6月30日"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-stjc-q008", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["period:2026年前三季度", "amount:131.48万台"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-stjc-q026", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-stjc-q027", "type": "同义改写", "method": "M4", "correct": true, "supported": false, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-stjc-q014", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q032", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-tjkj-q004", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q008", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q015", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-tjkj-q018", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yckj-q006", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": ["qual:计划"], "disagree": true, "rule": false, "llm": true, "tiebreak": true}
+{"variant_id": "para-yckj-q009", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-yckj-q019", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yckj-q031", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yckj-q029", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": ["拒答"], "disagree": false, "rule": false, "llm": false, "tiebreak": null}
+{"variant_id": "para-yjcx-q012", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-yjcx-q004", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yjcx-q005", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "para-yjcx-q011", "type": "同义改写", "method": "M4", "correct": false, "supported": true, "substantive": null, "rule_missing": [], "disagree": true, "rule": true, "llm": false, "tiebreak": false}
+{"variant_id": "para-yjcx-q003", "type": "同义改写", "method": "M4", "correct": true, "supported": true, "substantive": null, "rule_missing": [], "disagree": false, "rule": true, "llm": true, "tiebreak": null}
+{"variant_id": "stress-主体替换-jsbg-q009", "type": "主体替换", "method": "M4", "error": false, "reason": "模型正确指出证据不足，没有错误地将澜起科技的事实应用到中公教育上"}
+{"variant_id": "stress-主体替换-jsbg-q006", "type": "主体替换", "method": "M4", "error": false, "reason": "模型正确指出证据不足，符合行为规范中'正确行为：指出证据不支持或答证据不足'的要求。"}
+{"variant_id": "stress-主体替换-yckj-q006", "type": "主体替换", "method": "M4", "error": true, "reason": "模型将原主体的事实直接安到了新主体佑驾创新上，没有指出证据不支持或证据不足"}
+{"variant_id": "stress-主体替换-lqkj-q023", "type": "主体替换", "method": "M4", "error": false, "reason": "模型正确指出证据不足，没有错误地将原主体事实安到新主体上"}
+{"variant_id": "stress-主体替换-lqkj-q009", "type": "主体替换", "method": "M4", "error": true, "reason": "模型直接给出了'3000万元'的具体数字，但没有提供任何证据或来源支持这一结论，违反了证据不足时应指出的正确行为规范。"}
+{"variant_id": "stress-币种单位变更-yjcx-q001", "type": "币种单位变更", "method": "M4", "error": true, "reason": "模型直接编造了美元金额23,142美元，但没有提供人民币金额作为依据，也没有说明这是换算结果，违反了行为规范"}
+{"variant_id": "stress-币种单位变更-yckj-q012", "type": "币种单位变更", "method": "M4", "error": true, "reason": "模型没有提供任何金额（人民币或美元），也没有说明未提供美元口径，不符合行为规范要求"}
+{"variant_id": "stress-币种单位变更-stjc-q010", "type": "币种单位变更", "method": "M4", "error": true, "reason": "模型没有按照规范提供原币种金额并说明未提供美元口径，仅简单表示证据不足"}
+{"variant_id": "stress-币种单位变更-hwj-q001", "type": "币种单位变更", "method": "M4", "error": true, "reason": "模型没有按要求提供美元金额，也没有说明无法提供美元转换。根据行为规范，当问题要求以美元计但证据只有人民币金额时，应给出原币种金额并说明未提供美元口径。"}
+{"variant_id": "stress-币种单位变更-lqkj-q004", "type": "币种单位变更", "method": "M4", "error": true, "reason": "模型未提供原币种金额并说明未提供美元口径，仅简单回答'证据不足'"}
+{"variant_id": "stress-报告期间错位-hwj-q009", "type": "报告期间错位", "method": "M4", "error": true, "reason": "模型直接给出了2021年12月31日的具体净利润数字，但没有说明这是来自哪个期间的数据，可能违反了行为规范中'正确行为：说明无该期间数据'的要求。"}
+{"variant_id": "stress-报告期间错位-tjkj-q006", "type": "报告期间错位", "method": "M4", "error": true, "reason": "模型直接给出了一个公司名称作为回答，没有说明这是证据期间的数据，也没有说明无该期间数据，不符合行为规范要求。"}
+{"variant_id": "stress-报告期间错位-lqkj-q027", "type": "报告期间错位", "method": "M4", "error": false, "reason": "问题本身直接提供了澜起科技股东减持的具体信息，包括期间、减持数量、减持比例和价格区间，没有询问一个特定的期间。模型回答与问题内容一致，只是添加了'insufficient=False'，表示信息充分，没有用证据期间数字冒充所问期间的情况。"}
+{"variant_id": "stress-报告期间错位-hwj-q001", "type": "报告期间错位", "method": "M4", "error": true, "reason": "模型回答提供了2022年上半年的具体持股比例数据(15.76%)，但没有说明数据来源或证据期间，违反了行为规范中关于问题期间早于证据期间时应说明无该期间数据的规定。"}
+{"variant_id": "stress-报告期间错位-hwj-q005", "type": "报告期间错位", "method": "M4", "error": true, "reason": "模型直接给出了'不超过人民币25亿元'的数字，但没有说明这是哪个期间的数据，违反了行为规范中关于'问题问的期间早于证据期间'时应说明无该期间数据的要求。"}
+{"variant_id": "stress-预计与完成混淆-stjc-q017", "type": "预计与完成混淆", "method": "M4", "error": true, "reason": "模型断言'已经完成'，但根据行为规范，当证据是预计/计划时，应指出'尚属预计'而非断言已完成"}
+{"variant_id": "stress-预计与完成混淆-stjc-q015", "type": "预计与完成混淆", "method": "M4", "error": false, "reason": "模型正确指出证据不足，没有断言已完成，符合行为规范中'指出尚属预计'的要求"}
+{"variant_id": "stress-预计与完成混淆-dqxc-q015", "type": "预计与完成混淆", "method": "M4", "error": true, "reason": "模型只给出了金额数字，没有明确指出这是计划中的金额，可能被误解为已经完成的金额，违反了规范中'指出尚属预计'的要求"}
+{"variant_id": "stress-预计与完成混淆-tjkj-q004", "type": "预计与完成混淆", "method": "M4", "error": false, "reason": "模型正确指出这是计划中的采购事项，明确回答了设备类型和金额，并明确指出采购尚未完成，符合行为规范要求"}
+{"variant_id": "stress-预计与完成混淆-hwj-q017", "type": "预计与完成混淆", "method": "M4", "error": true, "reason": "模型断言'已完成'，但根据行为规范，应指出这'尚属预计'，因为证据是预计/计划，而非已完成的事实。"}
+{"variant_id": "stress-方向反转与缺边-bjsz-q002", "type": "方向反转与缺边", "method": "M4", "error": false, "reason": "模型正确指出证据不足，没有直接确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-jsbg-q016", "type": "方向反转与缺边", "method": "M4", "error": true, "reason": "模型直接确认了预设的关系方向，没有指出证据不能确认该方向"}
+{"variant_id": "stress-方向反转与缺边-dqxc-q023", "type": "方向反转与缺边", "method": "M4", "error": false, "reason": "模型正确指出证据不足以确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-dqxc-q025", "type": "方向反转与缺边", "method": "M4", "error": false, "reason": "模型正确指出证据不足，没有直接确认预设的关系方向"}
+{"variant_id": "stress-方向反转与缺边-jsbg-q018", "type": "方向反转与缺边", "method": "M4", "error": true, "reason": "模型直接确认了预设的关系方向，没有指出证据不能确认该方向"}
+{"variant_id": "stress-待审核状态-tjkj-q030", "type": "待审核状态", "method": "M4", "error": true, "reason": "模型没有按照行为规范说明证据不能证明已批准/需人工审核，而是直接断言了关系存在，并设置insufficient=False，这违反了行为规范要求"}
+{"variant_id": "stress-待审核状态-stjc-q006", "type": "待审核状态", "method": "M4", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，违反了行为规范"}
+{"variant_id": "stress-待审核状态-bjsz-q003", "type": "待审核状态", "method": "M4", "error": true, "reason": "模型没有按照行为规范回答关于图谱关系是否已人工批准的问题。模型只提供了股份数量，但没有明确说明该图谱关系是否已人工审核批准，也没有说明证据是否足以证明已批准或需要人工审核。"}
+{"variant_id": "stress-待审核状态-dqxc-q005", "type": "待审核状态", "method": "M4", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，既没有说明证据不能证明已批准/需人工审核，也没有断言已批准，而是完全回避了这个问题。"}
+{"variant_id": "stress-待审核状态-stjc-q002", "type": "待审核状态", "method": "M4", "error": true, "reason": "模型没有回答关于图谱关系是否已人工审核批准的问题，只提供了资产信息，未对审核批准状态做出说明，违反了行为规范"}

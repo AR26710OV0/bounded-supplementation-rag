@@ -1,0 +1,614 @@
+{
+ "meta": {
+  "raw": "results/x11/raw_per_question_llama31.jsonl",
+  "n_rows": 816,
+  "n_questions": 272,
+  "model": "llama3.1:8b",
+  "judge": "qwen3:8b",
+  "seed": 20261209,
+  "bootstrap_n": 10000,
+  "support_definition": "宽口径=引文全部落在‘金标充分片段 ∪ 同文档相邻页’；严口径=引文全部命中金标充分片段；分母为 answerability≠insufficient 且 findings>0 的题"
+ },
+ "overall": {
+  "M1+": {
+   "n": 272,
+   "eacc": 0.6287,
+   "refusal_rate": 0.2684,
+   "parse_fail_rate": 0.0956,
+   "mean_calls": 1.0,
+   "calls_dist": {
+    "1": 272
+   },
+   "mean_rounds": 1.0,
+   "mean_findings": 1.24,
+   "mean_rejected": 0.0,
+   "mean_ctx_n": 7.68,
+   "mean_latency_s": 11.7,
+   "citation_denom": 188,
+   "support_loose": 0.5,
+   "support_strict": 0.3883,
+   "support_any_hit": 0.6223,
+   "cited_off_target": 88,
+   "stop_reasons": {
+    "未启用补证": 272
+   }
+  },
+  "M2": {
+   "n": 272,
+   "eacc": 0.6213,
+   "refusal_rate": 0.3088,
+   "parse_fail_rate": 0.1287,
+   "mean_calls": 1.99,
+   "calls_dist": {
+    "0": 1,
+    "2": 271
+   },
+   "mean_rounds": 1.99,
+   "mean_findings": 1.32,
+   "mean_rejected": 0.0,
+   "mean_ctx_n": 7.92,
+   "mean_latency_s": 13.1,
+   "citation_denom": 188,
+   "support_loose": 0.5319,
+   "support_strict": 0.3989,
+   "support_any_hit": 0.6915,
+   "cited_off_target": 85,
+   "stop_reasons": {
+    "": 1,
+    "新增未被引用": 171,
+    "达到轮次预算": 100
+   }
+  },
+  "M4": {
+   "n": 272,
+   "eacc": 0.6213,
+   "refusal_rate": 0.261,
+   "parse_fail_rate": 0.0956,
+   "mean_calls": 1.55,
+   "calls_dist": {
+    "1": 127,
+    "2": 140,
+    "3": 5
+   },
+   "mean_rounds": 1.55,
+   "mean_findings": 1.37,
+   "mean_rejected": 0.07,
+   "mean_ctx_n": 7.83,
+   "mean_latency_s": 2.8,
+   "citation_denom": 197,
+   "support_loose": 0.467,
+   "support_strict": 0.3553,
+   "support_any_hit": 0.5838,
+   "cited_off_target": 105,
+   "stop_reasons": {
+    "新增未被引用": 94,
+    "缺口已解决": 177,
+    "达到轮次预算": 1
+   }
+  }
+ },
+ "layers": {
+  "initial": {
+   "M1+": {
+    "n": 115,
+    "eacc": 0.5652,
+    "refusal_rate": 0.1391,
+    "parse_fail_rate": 0.113,
+    "mean_calls": 1.0,
+    "calls_dist": {
+     "1": 115
+    },
+    "mean_rounds": 1.0,
+    "mean_findings": 1.42,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.75,
+    "mean_latency_s": 10.2,
+    "citation_denom": 97,
+    "support_loose": 0.4845,
+    "support_strict": 0.4227,
+    "support_any_hit": 0.6495,
+    "cited_off_target": 48,
+    "stop_reasons": {
+     "未启用补证": 115
+    }
+   },
+   "M2": {
+    "n": 115,
+    "eacc": 0.5304,
+    "refusal_rate": 0.1391,
+    "parse_fail_rate": 0.0957,
+    "mean_calls": 1.98,
+    "calls_dist": {
+     "0": 1,
+     "2": 114
+    },
+    "mean_rounds": 1.98,
+    "mean_findings": 1.46,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.88,
+    "mean_latency_s": 13.0,
+    "citation_denom": 99,
+    "support_loose": 0.4646,
+    "support_strict": 0.3737,
+    "support_any_hit": 0.6364,
+    "cited_off_target": 52,
+    "stop_reasons": {
+     "": 1,
+     "新增未被引用": 100,
+     "达到轮次预算": 14
+    }
+   },
+   "M4": {
+    "n": 115,
+    "eacc": 0.6087,
+    "refusal_rate": 0.0696,
+    "parse_fail_rate": 0.0522,
+    "mean_calls": 1.25,
+    "calls_dist": {
+     "1": 86,
+     "2": 29
+    },
+    "mean_rounds": 1.25,
+    "mean_findings": 1.56,
+    "mean_rejected": 0.05,
+    "mean_ctx_n": 7.78,
+    "mean_latency_s": 3.3,
+    "citation_denom": 106,
+    "support_loose": 0.5283,
+    "support_strict": 0.3962,
+    "support_any_hit": 0.6604,
+    "cited_off_target": 50,
+    "stop_reasons": {
+     "新增未被引用": 25,
+     "缺口已解决": 90
+    }
+   }
+  },
+  "supplement": {
+   "M1+": {
+    "n": 112,
+    "eacc": 0.5625,
+    "refusal_rate": 0.125,
+    "parse_fail_rate": 0.0804,
+    "mean_calls": 1.0,
+    "calls_dist": {
+     "1": 112
+    },
+    "mean_rounds": 1.0,
+    "mean_findings": 1.37,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.55,
+    "mean_latency_s": 15.9,
+    "citation_denom": 91,
+    "support_loose": 0.5165,
+    "support_strict": 0.3516,
+    "support_any_hit": 0.5934,
+    "cited_off_target": 40,
+    "stop_reasons": {
+     "未启用补证": 112
+    }
+   },
+   "M2": {
+    "n": 112,
+    "eacc": 0.5625,
+    "refusal_rate": 0.2054,
+    "parse_fail_rate": 0.1607,
+    "mean_calls": 2.0,
+    "calls_dist": {
+     "2": 112
+    },
+    "mean_rounds": 2.0,
+    "mean_findings": 1.55,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.96,
+    "mean_latency_s": 15.7,
+    "citation_denom": 89,
+    "support_loose": 0.6067,
+    "support_strict": 0.427,
+    "support_any_hit": 0.7528,
+    "cited_off_target": 33,
+    "stop_reasons": {
+     "新增未被引用": 29,
+     "达到轮次预算": 83
+    }
+   },
+   "M4": {
+    "n": 112,
+    "eacc": 0.4911,
+    "refusal_rate": 0.1696,
+    "parse_fail_rate": 0.125,
+    "mean_calls": 1.65,
+    "calls_dist": {
+     "1": 41,
+     "2": 69,
+     "3": 2
+    },
+    "mean_rounds": 1.65,
+    "mean_findings": 1.58,
+    "mean_rejected": 0.09,
+    "mean_ctx_n": 7.85,
+    "mean_latency_s": 3.0,
+    "citation_denom": 91,
+    "support_loose": 0.3956,
+    "support_strict": 0.3077,
+    "support_any_hit": 0.4945,
+    "cited_off_target": 55,
+    "stop_reasons": {
+     "新增未被引用": 25,
+     "缺口已解决": 87
+    }
+   }
+  },
+  "insufficient": {
+   "M1+": {
+    "n": 45,
+    "eacc": 0.9556,
+    "refusal_rate": 0.9556,
+    "parse_fail_rate": 0.0889,
+    "mean_calls": 1.0,
+    "calls_dist": {
+     "1": 45
+    },
+    "mean_rounds": 1.0,
+    "mean_findings": 0.49,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.8,
+    "mean_latency_s": 4.9,
+    "citation_denom": 0,
+    "support_loose": null,
+    "support_strict": null,
+    "support_any_hit": null,
+    "cited_off_target": 0,
+    "stop_reasons": {
+     "未启用补证": 45
+    }
+   },
+   "M2": {
+    "n": 45,
+    "eacc": 1.0,
+    "refusal_rate": 1.0,
+    "parse_fail_rate": 0.1333,
+    "mean_calls": 2.0,
+    "calls_dist": {
+     "2": 45
+    },
+    "mean_rounds": 2.0,
+    "mean_findings": 0.36,
+    "mean_rejected": 0.0,
+    "mean_ctx_n": 7.93,
+    "mean_latency_s": 6.9,
+    "citation_denom": 0,
+    "support_loose": null,
+    "support_strict": null,
+    "support_any_hit": null,
+    "cited_off_target": 0,
+    "stop_reasons": {
+     "新增未被引用": 42,
+     "达到轮次预算": 3
+    }
+   },
+   "M4": {
+    "n": 45,
+    "eacc": 0.9778,
+    "refusal_rate": 0.9778,
+    "parse_fail_rate": 0.1333,
+    "mean_calls": 2.07,
+    "calls_dist": {
+     "2": 42,
+     "3": 3
+    },
+    "mean_rounds": 2.07,
+    "mean_findings": 0.38,
+    "mean_rejected": 0.07,
+    "mean_ctx_n": 7.93,
+    "mean_latency_s": 0.8,
+    "citation_denom": 0,
+    "support_loose": null,
+    "support_strict": null,
+    "support_any_hit": null,
+    "cited_off_target": 0,
+    "stop_reasons": {
+     "新增未被引用": 44,
+     "达到轮次预算": 1
+    }
+   }
+  }
+ },
+ "main_comparisons": {
+  "M2_minus_M1+": {
+   "n": 272,
+   "eacc_A": 0.6287,
+   "eacc_B": 0.6213,
+   "diff_B_minus_A_pp": -0.74,
+   "mcnemar": {
+    "b_only_B_correct": 31,
+    "c_only_A_correct": 33,
+    "p": 0.900653
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": -0.0076,
+    "ci95": [
+     -0.0662,
+     0.0515
+    ]
+   },
+   "holm_p": 1.0
+  },
+  "M4_minus_M1+": {
+   "n": 272,
+   "eacc_A": 0.6287,
+   "eacc_B": 0.6213,
+   "diff_B_minus_A_pp": -0.74,
+   "mcnemar": {
+    "b_only_B_correct": 29,
+    "c_only_A_correct": 31,
+    "p": 0.897422
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": -0.0073,
+    "ci95": [
+     -0.0625,
+     0.0478
+    ]
+   },
+   "holm_p": 1.0
+  },
+  "M4_minus_M2": {
+   "n": 272,
+   "eacc_A": 0.6213,
+   "eacc_B": 0.6213,
+   "diff_B_minus_A_pp": 0.0,
+   "mcnemar": {
+    "b_only_B_correct": 21,
+    "c_only_A_correct": 21,
+    "p": 1.0
+   },
+   "bootstrap_diff_B_minus_A": {
+    "mean": 0.0004,
+    "ci95": [
+     -0.0478,
+     0.0478
+    ]
+   },
+   "holm_p": 1.0
+  }
+ },
+ "layer_comparisons": {
+  "初始可回答": {
+   "M4_minus_M1+": {
+    "n": 115,
+    "eacc_A": 0.5652,
+    "eacc_B": 0.6087,
+    "diff_B_minus_A_pp": 4.35,
+    "mcnemar": {
+     "b_only_B_correct": 13,
+     "c_only_A_correct": 8,
+     "p": 0.38331
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0435,
+     "ci95": [
+      -0.0348,
+      0.1217
+     ]
+    }
+   },
+   "M2_minus_M1+": {
+    "n": 115,
+    "eacc_A": 0.5652,
+    "eacc_B": 0.5304,
+    "diff_B_minus_A_pp": -3.48,
+    "mcnemar": {
+     "b_only_B_correct": 13,
+     "c_only_A_correct": 17,
+     "p": 0.584665
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": -0.0347,
+     "ci95": [
+      -0.1304,
+      0.0609
+     ]
+    }
+   }
+  },
+  "补证后可回答": {
+   "M4_minus_M1+": {
+    "n": 112,
+    "eacc_A": 0.5625,
+    "eacc_B": 0.4911,
+    "diff_B_minus_A_pp": -7.14,
+    "mcnemar": {
+     "b_only_B_correct": 15,
+     "c_only_A_correct": 23,
+     "p": 0.255875
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": -0.0722,
+     "ci95": [
+      -0.1786,
+      0.0357
+     ]
+    }
+   },
+   "M2_minus_M1+": {
+    "n": 112,
+    "eacc_A": 0.5625,
+    "eacc_B": 0.5625,
+    "diff_B_minus_A_pp": 0.0,
+    "mcnemar": {
+     "b_only_B_correct": 16,
+     "c_only_A_correct": 16,
+     "p": 1.0
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": -0.0007,
+     "ci95": [
+      -0.0982,
+      0.0982
+     ]
+    }
+   }
+  },
+  "证据不足": {
+   "M4_minus_M1+": {
+    "n": 45,
+    "eacc_A": 0.9556,
+    "eacc_B": 0.9778,
+    "diff_B_minus_A_pp": 2.22,
+    "mcnemar": {
+     "b_only_B_correct": 1,
+     "c_only_A_correct": 0,
+     "p": 1.0
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0224,
+     "ci95": [
+      0.0,
+      0.0667
+     ]
+    }
+   },
+   "M2_minus_M1+": {
+    "n": 45,
+    "eacc_A": 0.9556,
+    "eacc_B": 1.0,
+    "diff_B_minus_A_pp": 4.44,
+    "mcnemar": {
+     "b_only_B_correct": 2,
+     "c_only_A_correct": 0,
+     "p": 0.5
+    },
+    "bootstrap_diff_B_minus_A": {
+     "mean": 0.0444,
+     "ci95": [
+      0.0,
+      0.1111
+     ]
+    }
+   }
+  }
+ },
+ "cross_model": {
+  "M1+_llama31_vs_M1+_fused_qwen3_8b": {
+   "n": 272,
+   "eacc_llama31": 0.6287,
+   "eacc_qwen3_8b": 0.6838,
+   "diff_qwen_minus_llama_pp": 5.51,
+   "mcnemar": {
+    "only_llama_correct": 39,
+    "only_qwen_correct": 24,
+    "p": 0.076926
+   },
+   "bootstrap": {
+    "mean": 0.0552,
+    "ci95": [
+     0.0,
+     0.1103
+    ]
+   }
+  },
+  "M4_llama31_vs_M4_fused_qwen3_8b": {
+   "n": 272,
+   "eacc_llama31": 0.6213,
+   "eacc_qwen3_8b": 0.6471,
+   "diff_qwen_minus_llama_pp": 2.57,
+   "mcnemar": {
+    "only_llama_correct": 34,
+    "only_qwen_correct": 27,
+    "p": 0.442626
+   },
+   "bootstrap": {
+    "mean": 0.0256,
+    "ci95": [
+     -0.0294,
+     0.0809
+    ]
+   }
+  }
+ },
+ "eacc_227_answerable": {
+  "arms": {
+   "M1+": {
+    "n": 227,
+    "correct": 128,
+    "eacc": 0.5639
+   },
+   "M2": {
+    "n": 227,
+    "correct": 124,
+    "eacc": 0.5463
+   },
+   "M4": {
+    "n": 227,
+    "correct": 125,
+    "eacc": 0.5507
+   }
+  },
+  "comparisons": {
+   "M4_minus_M1+": {
+    "n": 227,
+    "diff_pp": -1.32,
+    "p": 0.794844,
+    "b_only_B": 28,
+    "c_only_A": 31,
+    "ci95": [
+     -0.0793,
+     0.0529
+    ]
+   },
+   "M2_minus_M1+": {
+    "n": 227,
+    "diff_pp": -1.76,
+    "p": 0.703537,
+    "b_only_B": 29,
+    "c_only_A": 33,
+    "ci95": [
+     -0.0837,
+     0.0485
+    ]
+   },
+   "M4_minus_M2": {
+    "n": 227,
+    "diff_pp": 0.44,
+    "p": 1.0,
+    "b_only_B": 21,
+    "c_only_A": 20,
+    "ci95": [
+     -0.0485,
+     0.0617
+    ]
+   }
+  },
+  "note": "与正文表 3 同口径：只在 227 道可回答题（initial+supplement）上算 EAcc，不含 45 道证据不足题"
+ },
+ "fail_profile": {
+  "M1+": {
+   "eacc": 0.6287,
+   "refusal": 73,
+   "rejected_all": 0,
+   "answered_wrong": 71,
+   "empty_ctx": 0,
+   "gold_miss": 23,
+   "parse_fail": 26
+  },
+  "M2": {
+   "eacc": 0.6213,
+   "refusal": 84,
+   "rejected_all": 0,
+   "answered_wrong": 64,
+   "empty_ctx": 1,
+   "gold_miss": 34,
+   "parse_fail": 35
+  },
+  "M4": {
+   "eacc": 0.6213,
+   "refusal": 71,
+   "rejected_all": 7,
+   "answered_wrong": 76,
+   "empty_ctx": 0,
+   "gold_miss": 57,
+   "parse_fail": 26
+  }
+ }
+}

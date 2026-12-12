@@ -1,0 +1,4 @@
+{"method": "R1 BM25", "Recall@5": 0.8722, "Recall@10": 0.9295, "nDCG@5": 0.7235, "group_hit@5": 0.8722, "n_answerable": 227}
+{"method": "R2 仅向量", "Recall@5": 0.7137, "Recall@10": 0.7753, "nDCG@5": 0.5756, "group_hit@5": 0.7137, "n_answerable": 227}
+{"method": "R3 关键词规则", "Recall@5": 0.8326, "Recall@10": 0.9075, "nDCG@5": 0.6714, "group_hit@5": 0.8326, "n_answerable": 227}
+{"method": "R4 融合（本文）", "Recall@5": 0.8458, "Recall@10": 0.9163, "nDCG@5": 0.6954, "group_hit@5": 0.8458, "n_answerable": 227}
