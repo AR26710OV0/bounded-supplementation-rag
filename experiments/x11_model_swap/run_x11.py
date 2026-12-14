@@ -1,15 +1,16 @@
 # -*- coding: utf-8 -*-
-"""X11 换模型复跑：M1+ / M2 / M4 三臂 × 272 题，同一代码、同一提示词、只换生成模型。
+"""X11 model swap: M1+ / M2 / M4 over the 272 questions, same code and prompts, only the generator changes.
 
-与 X3 的差别只有三点：
-  1. 臂换成 M1+（全库单轮）/ M2（初始池 + 固定补查 1 轮）/ M4（缺口补证 ≤2 轮 + 校验 + 图谱）；
-  2. 生成模型由命令行指定（判定器固定，见 --judge）；
-  3. 记录里多存 cited_pids，便于算引用支持率。
+Three differences from X3:
+  1. arms become M1+ (single pass over the full pool), M2 (initial pool plus one fixed follow-up round),
+   M4 (gap-driven supplementation up to 2 rounds, verification, graph);
+  2. the generator is given on the command line (the judge is fixed, see --judge);
+  3. records also store cited_pids so citation support can be computed.
 
-提速：每题先把三臂都生成完，再连续调判定器——显存只够装一个 8B，
-这样每题只换两次模型（原来是每条记录换两次）。
+Speed-up: generate all three arms of a question first, then call the judge back to back; memory holds one 8B model,
+so each question swaps models twice instead of twice per record.
 
-断点续跑：按 (question_id, arm) 去重。
+Resume: deduplicate by (question_id, arm).
 """
 import argparse
 import io
@@ -92,7 +93,7 @@ def main():
             done.add((r.get("question_id"), r.get("arm")))
 
     f = io.open(args.out, "a", encoding="utf-8")
-    common.log("X11：%d 题 × %d 臂；模型 %s；判定 %s；已完成 %d 条"
+    common.log("X11: %d questions x %d arms; model %s; judge %s; %d records already done"
                % (len(qs), len(arms), args.model, args.judge, len(done)))
 
     cache = {}
@@ -107,11 +108,11 @@ def main():
         gpids = gold_pids(gold)
         pending = []
 
-        # ---- 生成阶段：三臂连续生成，模型只加载一次 ----
+        # ---- generation: the three arms run in a row, the model is loaded once ----
         for arm, method, index in todo:
             key = (cid, index)
             if key not in cache:
-                common.log("  构建检索器 %s %s" % (cid, index))
+                common.log("  building retriever %s %s" % (cid, index))
                 cache[key] = exp_common.build_retrievers(cid, D["d02"], D["pools"],
                                                          D["meta_by_doc"], index=index)
             ret = cache[key]
@@ -119,7 +120,7 @@ def main():
             if method in ("M2", "M4"):
                 skey = (cid, "supplement")
                 if skey not in cache:
-                    common.log("  构建补充池 %s" % cid)
+                    common.log("  building supplement pool %s" % cid)
                     cache[skey] = exp_common.build_retrievers(cid, D["d02"], D["pools"],
                                                               D["meta_by_doc"], index="supplement")
                 supp = cache[skey]["fused"]
@@ -135,7 +136,7 @@ def main():
                        "trace": {"error": "%s: %s" % (type(e).__name__, str(e)[:150])}}
             pending.append((arm, method, index, row, round(time.time() - t0, 1)))
 
-        # ---- 判定阶段：同一题连续调用判定器，避免显存来回换模型 ----
+        # ---- judging: call the judge back to back for one question to avoid swapping models ----
         for arm, method, index, row, dt in pending:
             eacc, why = run_m1m4.judge(gold, q["question"], row)
             idx2pid = row.get("idx2pid") or {}
@@ -188,7 +189,7 @@ def main():
             n_this += 1
             if n_this % 20 == 0:
                 el = time.time() - t_start
-                common.log("[%d/%d] %s %s EAcc=%d (%.1fs) 已跑 %d 条，用时 %.0f 分"
+                common.log("[%d/%d] %s %s EAcc=%d (%.1fs) %d records done, %.0f min elapsed"
                            % (i, len(qs), q["question_id"], arm, eacc, dt, n_this, el / 60))
     f.close()
     meta = {"model": args.model, "judge": args.judge, "arms": [a[0] for a in arms],
@@ -198,7 +199,7 @@ def main():
     json.dump(meta, io.open(os.path.join(RESULTS, "X11_运行元数据_%s.json"
                                         % args.model.replace(":", "-")), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    common.log("done: %s（本轮新增 %d 条）" % (args.out, n_this))
+    common.log("done: %s (%d new records)" % (args.out, n_this))
 
 
 if __name__ == "__main__":

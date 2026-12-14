@@ -1,11 +1,15 @@
 # -*- coding: utf-8 -*-
-"""端到端管线：M1 单轮 RAG / M2 固定补查 / M3 纠正式对照 / M4 完整方法；消融变体 A–D；
-E4 理想证据诊断；E6 补证预算档（b0/b1/b2）。全部由 METHOD_POLICY 策略表驱动（D07 冻结）。
+"""End-to-end pipeline: M1 single-pass RAG, M2 fixed follow-up, M3 corrective control, M4 the full method;
+ablation variants A-D;
+E4 ideal-evidence diagnostic; E6 supplementation budgets (b0/b1/b2). Everything is driven by the METHOD_POLICY
+table, frozen as D07.
 
-策略字段：
-- supplement: none | fixed1 | gap2 | gap1 | gap0   （fixed1=不看缺口固定一轮；gapN=缺口驱动最多N轮）
-- citation_check: bool（发现级引用校验开关；关闭仅关闭待研究校验，不关基础合法性检查）
-- crag: bool（检索质量评估 + 纠正，M3 专用）
+Policy fields:
+- supplement: none | fixed1 | gap2 | gap1 | gap0   (fixed1 = one round regardless of gaps; gapN = gap-driven,
+  at most N rounds)
+- citation_check: bool (finding-level citation verification; turning it off only disables the pending check,
+  not the basic legality check)
+- crag: bool (retrieval-quality assessment plus correction, M3 only)
 """
 import os
 import re
@@ -18,17 +22,17 @@ import llm
 from opencc import OpenCC
 
 CTX_CHAR_BUDGET = 6000
-CTX_CHAR_BUDGET_GRAPH = 6800   # 图谱注入时放宽预算，注入片段不挤占常规片段
+CTX_CHAR_BUDGET_GRAPH = 6800   # relax the budget when graph edges are injected so they do not crowd out ordinary passages
 CTX_MAX_PASSAGES = 8
 _CC = OpenCC("t2s")
 
 
 def _s2t(s):
-    """繁→简归一：校验侧与检索侧口径一致（v3 修正）。"""
+    """Traditional-to-simplified normalisation so verification and retrieval see the same text (v3 fix)."""
     return _CC.convert("" if s is None else str(s))
 
 METHOD_POLICY = {
-    # gap_verbatim：补证触发前做一次“逐字摘录”复核，摘不出支持句就当作缺口（v3）
+    # gap_verbatim: before supplementing, run a verbatim-quote check; no quotable sentence means a gap (v3)
     "M1": {"supplement": "none", "citation_check": False, "crag": False, "graph_boost": False, "gap_verbatim": False},
     "M2": {"supplement": "fixed1", "citation_check": False, "crag": False, "graph_boost": False, "gap_verbatim": False},
     "M3": {"supplement": "none", "citation_check": False, "crag": True, "graph_boost": False, "gap_verbatim": False},
@@ -41,7 +45,7 @@ METHOD_POLICY = {
     "M4_b1": {"supplement": "gap1", "citation_check": True, "crag": False, "graph_boost": True, "gap_verbatim": True},
     "M4_b2": {"supplement": "gap2", "citation_check": True, "crag": False, "graph_boost": True, "gap_verbatim": True},
     "IDEAL": {"supplement": "none", "citation_check": True, "crag": False, "graph_boost": False, "gap_verbatim": False},
-    # v2 辅助消融：图谱移除（其余同 M4）；多样性移除由检索器参数控制（NO_DIV）
+    # v2 auxiliary ablations: graph removal (otherwise identical to M4); diversity removal is a retriever flag (NO_DIV)
     "G_OFF": {"supplement": "gap2", "citation_check": True, "crag": False, "graph_boost": False, "gap_verbatim": True},
     "NO_DIV": {"supplement": "gap2", "citation_check": True, "crag": False, "graph_boost": True, "gap_verbatim": True},
 }
@@ -82,13 +86,13 @@ def ask_model(question, context, temperature=0.1):
     except Exception:
         out = {"answer": raw.strip()[:500], "findings": [], "insufficient": True,
                "missing": "", "parse_fail": True}
-    if not isinstance(out, dict):  # 模型偶尔返回数组或裸字符串
+    if not isinstance(out, dict):  # the model occasionally returns an array or a bare string
         out = {"answer": raw.strip()[:500], "findings": [], "insufficient": True,
                "missing": "", "parse_fail": True}
     return out
 
 
-# ---------------- 发现级引用校验（引用绑定与候选发现筛选） ----------------
+# ---------------- finding-level citation verification (citation binding and finding filtering) ----------------
 
 _NUM = re.compile(r"\d+(?:\.\d+)?")
 _NUM_UNIT = re.compile(r"(\d+(?:\.\d+)?)\s*(百萬|百万|亿|萬|万|千)?")
@@ -99,7 +103,7 @@ _CN_DIGITS = "零一二三四五六七八九"
 
 
 def _cn_forms(s):
-    """阿拉伯数字对应的中文写法（日期、月份常见），用于繁体原文的等价匹配。"""
+    """Chinese numerals of an Arabic number (common in dates and months), used to match traditional-script text."""
     forms = set()
     if not s.isdigit():
         return forms
@@ -118,7 +122,7 @@ def _cn_forms(s):
 
 
 def _nums(text):
-    """抽数字并展开量级（13.148万 → 13.148 与 131480）。"""
+    """Extract numbers and expand the magnitude (13.148wan -> 13.148 and 131480)."""
     vals = []
     for m in _NUM_UNIT.finditer(_s2t(text or "").replace(",", "").replace("，", "")):
         v = float(m.group(1))
@@ -130,7 +134,7 @@ def _nums(text):
 
 
 def _num_hit(n, vals):
-    """数字是否有出处：允许 2% 误差；允许万/亿/百万/千的换算等价。"""
+    """Is the number grounded? 2% tolerance; wan/yi/million/thousand conversions count as equal."""
     try:
         nv = float(n)
     except (TypeError, ValueError):
@@ -151,10 +155,11 @@ def _num_hit(n, vals):
 
 
 def validate_finding(finding, idx2pid, by_id, question=""):
-    """返回 (ok, reason)。校验：编号有效、数字有出处、限定词一致、内容覆盖。
+    """Return (ok, reason). Checks: valid indices, grounded numbers, consistent qualifiers, content coverage.
 
-    v3（记录集修正）：发现与被引文本都先繁转简；数字允许来自问题、被引片段及其
-    同文档相邻片段，支持万/亿/百万/千换算；内容覆盖也把相邻片段计入。
+    v3 (record-set fix): both the finding and the cited text are converted to simplified first; numbers may come
+from the question, the cited passage or its
+    adjacent pages in the same document, with wan/yi/million/thousand conversions; coverage counts them too.
     """
     evs = finding.get("evidence") or []
     text = finding.get("text") or ""
@@ -185,7 +190,7 @@ def validate_finding(finding, idx2pid, by_id, question=""):
         n = m.group(0)
         nxt = norm_text[m.end():m.end() + 1]
         if nxt in (".", "、", ")", "）") and float(n) <= 30:
-            continue  # 列表序号，不是事实数字
+            continue  # a list index, not a factual number
         if n in ("0", "1", "2", "3"):
             continue
         if not _num_hit(n, pool):
@@ -196,9 +201,9 @@ def validate_finding(finding, idx2pid, by_id, question=""):
             return False, "完成类断言与预计类证据不符"
     if any(q in norm_text for q in _QUAL_FUTURE) and not any(q in hay for q in _QUAL_FUTURE + _QUAL_DONE):
         return False, "预计类断言无对应限定证据"
-    # v3.1：不再用“内容覆盖不足”否决发现。覆盖率是词面启发式，会把改写但正确的发现判掉，
-    # 而这些发现往往正是引用金标片段的那些；判掉后答案会被降级，正确率双重受损。
-    # 校验只保留事实性检查：引用编号有效、数字有出处、限定词一致。
+    # v3.1: content coverage no longer rejects a finding. Coverage is a lexical heuristic and rejects paraphrased
+    # but correct findings, often exactly the ones citing gold passages; rejecting them degrades the answer twice.
+    # Verification keeps only factual checks: valid indices, grounded numbers, consistent qualifiers.
     return True, ""
 
 
@@ -222,7 +227,8 @@ def _cited_pids(out, idx2pid):
 
 
 def _verbatim_supported(out, idx2pid, by_id):
-    """轻量充分性复核：要求模型从被引原文逐字摘出支持句，摘不出即视为缺口。"""
+    """Lightweight sufficiency check: the model must quote a supporting sentence verbatim from the cited text;
+no quote means a gap."""
     findings = out.get("findings") or []
     if not findings:
         return False
@@ -249,7 +255,7 @@ def _verbatim_supported(out, idx2pid, by_id):
             max_tokens=300, temperature=0.0, meta={"stage": "verbatim"})
         j = llm.extract_json(raw)
     except Exception:
-        return True  # 复核本身失败时不惩罚，交给后续引用校验
+        return True  # do not punish a failed check itself; leave it to citation verification
     if isinstance(j, list):
         j = j[0] if j and isinstance(j[0], dict) else {}
     if not isinstance(j, dict):
@@ -259,34 +265,36 @@ def _verbatim_supported(out, idx2pid, by_id):
     if len(quote) < 6:
         return False
     if quote in cite:
-        return True  # 逐字摘录
+        return True  # verbatim quote found
     qb = {quote[i:i + 2] for i in range(len(quote) - 1)}
     cb = {cite[i:i + 2] for i in range(len(cite) - 1)}
     overlap = len(qb & cb) / len(qb) if qb else 0.0
     if overlap >= 0.85:
-        return True  # 仅标点或个别字差异
+        return True  # differs only in punctuation or a single character
     return bool(j.get("supported")) and overlap >= 0.6
 
 
 def run_question(question, retrievers, by_id, supplement_pool=None, method="M4",
                  temperature=0.1, crag_threshold=0.42, ideal_passages=None,
                  graph_edges=None, relation_hint=False):
-    """执行一道题。retrievers: {fused, vec}; supplement_pool: D+ 池融合检索器；
-    graph_edges: 该企业的图谱边列表（含 tail/relation/evidence_pid/audit_status）。
+    """Run one question. retrievers: {fused, vec}; supplement_pool: fused retriever over the D+ pool;
+    graph_edges: graph edges of the company (tail/relation/evidence_pid/audit_status).
 
-    v3：图谱按需注入（不挤占常规片段）、补证触发并入“校验全拒”与逐字摘录复核、
-    新增片段未被采用即停止、CRAG 按检索质量三档处理。
+    v3: graph edges are injected on demand (they do not crowd out ordinary passages), supplementation is also
+triggered by a full verification rejection or a failed quote check,
+    stop when no new passage is used, and CRAG handles three retrieval-quality tiers.
     """
     pol = METHOD_POLICY[method]
     t0 = time.time()
     trace = {"method": method, "rounds": [], "calls": 0, "stop_reason": "", "policy": pol}
     extra_slots, budget_chars = 0, CTX_CHAR_BUDGET
 
-    if ideal_passages is not None:  # E4：直接给定充分原文
+    if ideal_passages is not None:  # E4: sufficient source text supplied directly
         ranked = [(pid, 1.0, i + 1) for i, pid in enumerate(ideal_passages)]
     else:
         ranked = retrievers["fused"].rank(question, topk=CTX_MAX_PASSAGES + 4)
-        # 图谱按需注入：对手方全名命中、且常规检索尚未覆盖该边原文时才注入
+        # inject graph edges on demand: only when the counterparty full name is hit and ordinary retrieval does not
+# cover the edge text
         if pol["graph_boost"] and relation_hint and graph_edges:
             qn = _s2t(question)
             have_docs = {by_id[p]["doc_id"] for p, _s, _r in ranked[:5]}
@@ -309,7 +317,7 @@ def run_question(question, retrievers, by_id, supplement_pool=None, method="M4",
                 budget_chars = CTX_CHAR_BUDGET_GRAPH
                 trace["graph_injected"] = [p for p, _s, _r in injected]
 
-    if pol["crag"]:  # M3：检索质量三档（保留 / 增强 / 替换）
+    if pol["crag"]:  # M3: three retrieval-quality tiers (keep / augment / replace)
         vec_rank = retrievers["vec"].rank(question, topk=5)
         quality = sum(s for _p, s in vec_rank) / max(1, len(vec_rank))
         trace["retrieval_quality"] = round(quality, 4)
@@ -366,7 +374,7 @@ def run_question(question, retrievers, by_id, supplement_pool=None, method="M4",
             have |= {pid for pid, _s, _r in new}
             out, idx2pid = gen(ranked, f"supp{rnd + 1}")
             resolved = not cheap_gap(out, idx2pid)
-            # 这一轮新增的片段一条都没被采用，继续补也无益
+            # no passage added this round was used, so another round cannot help
             if not (_cited_pids(out, idx2pid) & {pid for pid, _s, _r in new}):
                 trace["stop_reason"] = "新增未被引用"
                 break
@@ -382,7 +390,8 @@ def run_question(question, retrievers, by_id, supplement_pool=None, method="M4",
         if findings and not kept and not out.get("insufficient"):
             init_kept, _ = _check_findings(init_out, init_idx, by_id, question)
             if init_kept and init_out is not out:
-                # 补证后的答案反而全部未通过校验：回退到初始回答，避免把本来有效的结论丢掉
+                # the supplemented answer failed verification entirely: fall back to the initial answer rather than lose a
+        # valid conclusion
                 out, idx2pid = init_out, init_idx
                 kept, rejected = init_kept, []
                 trace["fallback"] = "initial"

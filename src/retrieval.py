@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""检索组件：分词、BM25（R1）、向量召回（R2）、关键词规则（R3）、RRF 融合（R4）。
+"""Retrieval components: tokenisation, BM25 (R1), vector recall (R2), keyword rules (R3) and RRF fusion (R4).
 
-对应论文式(1)：R(d,q) = I(d∈L)/(60+rank_L) + I(d∈V)/(60+rank_V)。
+Matches Equation (1) of the paper: R(d,q) = I(d in L)/(60+rank_L) + I(d in V)/(60+rank_V).
 """
 import os
 import re
@@ -28,12 +28,12 @@ def tokenize(text):
 
 
 def ptext(p):
-    """片段的检索侧文本（v2：opencc 繁→简归一；原文见 text 字段）。"""
+    """Retrieval-side text of a passage (v2: opencc traditional-to-simplified; the raw text is in the text field)."""
     return p.get("index_text") or p["text"]
 
 
 class BM25Retriever:
-    """R1 标准 BM25（rank_bm25 实现，jieba 分词）。"""
+    """R1 standard BM25 (rank_bm25, jieba tokenisation)."""
 
     def __init__(self, passages):
         from rank_bm25 import BM25Okapi
@@ -49,7 +49,7 @@ class BM25Retriever:
 
 
 class KeywordRuleRetriever:
-    """R3 现有关键词规则：主题词命中计数 + 问题词加成 + 标题命中 + 来源类型先验。"""
+    """R3 keyword rules: topic-term hits plus a question-term bonus, title hits and a source-type prior."""
 
     SOURCE_PRIOR = {"公告": 1.0, "年报": 0.9, "研报": 0.75, "新闻": 0.6, "产品资料": 0.55}
 
@@ -74,10 +74,10 @@ class KeywordRuleRetriever:
 
 
 class VectorRetriever:
-    """R2 向量召回：BAAI/bge-base-zh-v1.5（本地 CPU）。
+    """R2 vector recall with BAAI/bge-base-zh-v1.5 on local CPU.
 
-    片段向量按企业单文件缓存（cache/emb/<cid>.npz），供不同索引子集复用；
-    查询向量进程内缓存。bge 查询侧带指令前缀（检索任务）。
+    Passage vectors are cached per company in cache/emb/<cid>.npz and reused across index subsets;
+    query vectors are cached in-process. The bge query side carries the retrieval instruction prefix.
     """
 
     _inst = None
@@ -145,7 +145,7 @@ class VectorRetriever:
         if query in VectorRetriever._query_cache:
             return VectorRetriever._query_cache[query]
         model = self._model()
-        # bge 检索任务查询指令前缀
+        # bge retrieval instruction prefix
         try:
             emb = model.encode(["为这个句子生成表示以用于检索相关文章：" + query],
                                prompt_name="query", normalize_embeddings=True,
@@ -166,7 +166,7 @@ class VectorRetriever:
 
 
 def rrf_fuse(list_l, list_v, k=60, topk=50):
-    """式(1)：两路排名以倒数排名融合。返回 (passage_id, rrf_score, rank)。"""
+    """Equation (1): two ranked lists fused by reciprocal rank. Returns (passage_id, rrf_score, rank)."""
     score = {}
     for r, (pid, _) in enumerate(list_l, start=1):
         score[pid] = score.get(pid, 0.0) + 1.0 / (k + r)
@@ -177,11 +177,12 @@ def rrf_fuse(list_l, list_v, k=60, topk=50):
 
 
 class FusedRetriever:
-    """R4 本文融合配置（v3）：BM25、关键词规则、向量三路加权 RRF。
+    """R4 fusion used in the paper (v3): weighted RRF over BM25, keyword rules and vectors.
 
-    与 v2 的差别：关键词一路由“规则排序”换成 BM25（规则排序保留为第二路，权重较低）；
-    各路只取前 TOP_EACH 名参与融合（v2 取前 50 名，把长尾片段提到前面，反而拉低了
-    前 5 召回）；同文档片段上限由 3 放宽到 5。权重在开发集上选定后冻结。
+    Difference from v2: the keyword channel becomes BM25 (rule ranking stays as a second, lower-weight channel);
+    each channel contributes only its top TOP_EACH items (v2 used 50, which pulled long-tail passages forward and
+    lowered top-5 recall); the per-document passage cap is relaxed from 3 to 5. Weights were chosen on the dev set
+and frozen.
     """
 
     W_BM, W_KW, W_V = 1.0, 0.0, 0.3
@@ -212,13 +213,13 @@ class FusedRetriever:
         for pid, s, r in fused:
             doc = self.by_id[pid]["doc_id"]
             seen_doc[doc] = seen_doc.get(doc, 0) + 1
-            # 同一文档最多保留 doc_cap 个片段，防止单文件刷屏（消融可关闭）
+            # keep at most doc_cap passages per document so one file cannot flood the list (the ablation can disable this)
             if self.doc_cap and seen_doc[doc] > self.doc_cap:
                 continue
             out.append((pid, s, r))
             if len(out) >= topk:
                 break
-        # BM25 首项保留：若首位不在融合结果中，置于末尾保底
+        # keep the top BM25 item: append it at the end when fusion dropped it
         bm = lists[0][1]
         if bm:
             first_bm = bm[0][0]

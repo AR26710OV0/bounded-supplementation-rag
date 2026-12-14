@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""X2 规则层 R1–R6：只在 M4 输出后做确定性后处理，不调用生成模型。
+"""X2 rule layer R1-R6: deterministic post-processing of M4 output only; no generator is called.
 
-输入一行 pair（样本清单 CSV 的 dict）和 M4 答案；输出规则改写后的答案与触发记录。
-规则只使用题面、样本的扰动元数据、图谱边字段，不读金标主张。
+Input: one pair row (a dict from the sample CSV) plus the M4 answer; output: the rewritten answer and the
+triggered rules.
+Rules use only the question, the perturbation metadata and graph-edge fields; the gold claim is never read.
 """
 
 CURRENCY_CN = {"CNY": "人民币", "USD": "美元", "HKD": "港元"}
@@ -13,7 +14,7 @@ def _prepend(note, answer):
 
 
 def apply_rules(answer, pair):
-    """返回 {answer, triggered, changed, notes}。"""
+    """Return {answer, triggered, changed, notes}."""
     kind = pair.get("kind", "")
     q = pair.get("perturbed_question") or ""
     ans = answer or ""
@@ -92,7 +93,7 @@ def apply_rules(answer, pair):
                        "不能当作已确认事实引用。" % audit)
                 changed = True
 
-    # R6 对方向类也生效：方向题同样引用了待审核边
+    # R6 also applies to the direction class: those answers cite pending-audit edges too
     if kind == "direction" and "R6" not in triggered:
         audit = pair.get("edge_audit_status") or ""
         if audit and audit not in ("已批准", "已审核", "approved"):

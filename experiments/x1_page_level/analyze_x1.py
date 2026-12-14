@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""汇总 X1 三套题结果：合并逐题 CSV，生成可直接贴进结论的表。"""
+"""Summarise the three X1 question sets: merge the per-question CSVs into a table that can be pasted into the conclusions."""
 import argparse
 import csv
 import io
@@ -18,7 +18,7 @@ def read_json(path):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tag", default="", help="文件名后缀，例如 d50")
+    ap.add_argument("--tag", default="", help="filename suffix, e.g. d50")
     args = ap.parse_args()
     suffix = ("_" + args.tag) if args.tag else ""
     datasets = ["272", "144", "125"]
@@ -46,8 +46,8 @@ def main():
             w.writerows(all_rows)
 
     lines = []
-    lines.append("# X1 三套题汇总（自动生成）\n")
-    lines.append("| 题集 | n(有金标) | A 扩池 FullHit@5 | B 扩池+重排 FullHit@5 | Δpp | 改善 b | 退步 c | McNemar p | 95% CI(Δpp) | 池上界 |")
+    lines.append("# X1 summary over the three question sets (auto-generated)\n")
+    lines.append("| Question set | n (with gold) | A pooled FullHit@5 | B pooled+rerank FullHit@5 | delta pp | improved b | worsened c | McNemar p | 95% CI (pp) | pool ceiling |")
     lines.append("|---|---:|---:|---:|---:|---:|---:|---:|---|---:|")
     for ds in datasets:
         s = summaries.get(ds)
@@ -65,15 +65,15 @@ def main():
         s = summaries.get(ds)
         if not s:
             continue
-        lines.append("## %s 题\n" % ds)
-        lines.append("- 样本：all=%d，有金标=%d，insufficient=%d" % (s["n_all"], s["n_answerable"], s["n_insufficient"]))
+        lines.append("## %s questions\n" % ds)
+        lines.append("- sample: all=%d, with gold=%d, insufficient=%d" % (s["n_all"], s["n_answerable"], s["n_insufficient"]))
         lines.append("- A：FullHit@5=%.1f%%，PageRecall@5=%.1f%%，MRR@5=%.4f" % (
             s["arms"]["a"]["full_hit5"], s["arms"]["a"]["page_recall5"], s["arms"]["a"]["mrr5"]))
         lines.append("- B：FullHit@5=%.1f%%，PageRecall@5=%.1f%%，MRR@5=%.4f" % (
             s["arms"]["b"]["full_hit5"], s["arms"]["b"]["page_recall5"], s["arms"]["b"]["mrr5"]))
-        lines.append("- 翻转：B 独赢 %d，A 独赢 %d，都中 %d，都败 %d" % (
+        lines.append("- flips: B only %d, A only %d, both hit %d, both miss %d" % (
             s["flips"]["improved_b_only"], s["flips"]["regressed_a_only"], s["flips"]["both_hit"], s["flips"]["both_miss"]))
-        lines.append("- 候选池上界：%.1f%%" % s["pool_full_hit"])
+        lines.append("- pool ceiling: %.1f%%" % s["pool_full_hit"])
         lines.append("")
     out_md = os.path.join(RESULTS, "x1_all_datasets_summary%s.md" % suffix)
     with io.open(out_md, "w", encoding="utf-8") as f:

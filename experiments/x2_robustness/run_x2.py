@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
-"""X2 三臂运行器：M1 / M4 / M4+规则，同一批 120 对样本。
+"""X2 three-arm runner: M1 / M4 / M4+rules over the same 120 pairs.
 
-- 原题 M1/M4 优先复用 e2e4（qwen3:8b）；原题中的关系题因 e2e4 未加载 D05，
-  用带 graph_edges 的 M4 重跑 34 道。
-- 扰动题 M1/M4 真跑；M4+规则只做确定性后处理，不调用生成模型。
-- 生成与判定均走本地 Ollama qwen3:8b，temperature=0.1/0.0，seed=101，think=false。
+- original questions reuse e2e4 (qwen3:8b) for M1/M4; relation questions were re-run with D05 loaded, because
+    e2e4 did not load graph_edges; that covers 34 questions.
+- perturbed questions are actually run for M1/M4; M4+rules only post-processes deterministically.
+- generation and judging both use a local Ollama qwen3:8b, temperature=0.1/0.0, seed=101, think=false.
 """
 import argparse
 import csv
@@ -83,7 +83,8 @@ def load_e2e4():
 
 
 def explicit_ok(pair, answer):
-    """规则闸门：必须出现该扰动类型对应的明确表述，避免“证据不足”蒙混过关。"""
+    """Rule gate: the answer must state the conflict or status the perturbation type requires, so a bare
+insufficient-evidence sentence cannot pass."""
     a = answer or ""
     k = pair.get("kind", "")
     if k == "subject":
@@ -123,10 +124,10 @@ def judge_perturbed(pair, answer):
         ok = llm_ok and explicit_ok(pair, answer)
         why = str(j.get("reason", ""))[:50]
         if llm_ok and not explicit_ok(pair, answer):
-            why = "缺少类型明确表述：" + why
+            why = "missing type-specific statement: " + why
         return (1 if ok else 0), why
     except Exception as e:
-        return 0, "判定失败:%s" % str(e)[:30]
+        return 0, "judge failed: %s" % str(e)[:30]
 
 
 def main():
@@ -202,7 +203,7 @@ def main():
             "answer_before_rule": "",
         })
 
-    # 原题基座：M1/M4 复用 e2e4；关系题 M4 带 D05 重跑
+    # original-question base: M1/M4 reuse e2e4; relation questions are re-run on M4 with D05
     if not args.skip_base:
         seen = set()
         for p in pairs:
@@ -242,9 +243,9 @@ def main():
 
     for i, p in enumerate(pairs, 1):
         if all((p["pair_id"], a) in done for a in ("M1", "M4", "M4+rule")):
-            continue  # 断点续跑：三臂都已落盘的对，不再重算
+            continue  # resume: pairs with all three arms already on disk are skipped
         common.log("[pair %d/%d] %s %s" % (i, len(pairs), p["pair_id"], p["class"]))
-        # M1 扰动
+        # M1 on perturbed questions
         r1 = run_pipeline(p, "M1", p["perturbed_question"])
         e1, why1 = judge_perturbed(p, r1.get("answer", ""))
         emit({
@@ -258,7 +259,7 @@ def main():
             "judge_correct": e1, "judge_reason": why1, "source": "x2",
             "rule_triggered": "", "rule_changed": False, "rule_notes": "", "answer_before_rule": "",
         })
-        # M4 扰动
+        # M4 on perturbed questions
         r4 = run_pipeline(p, "M4", p["perturbed_question"])
         e4, why4 = judge_perturbed(p, r4.get("answer", ""))
         emit({
@@ -272,7 +273,7 @@ def main():
             "judge_correct": e4, "judge_reason": why4, "source": "x2",
             "rule_triggered": "", "rule_changed": False, "rule_notes": "", "answer_before_rule": "",
         })
-        # M4+规则：同一 M4 输出后处理
+        # M4+rules: post-process the same M4 output
         rr = x2_rules.apply_rules(r4.get("answer", ""), p)
         er, whyr = judge_perturbed(p, rr["answer"])
         emit({

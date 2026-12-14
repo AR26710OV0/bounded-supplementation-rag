@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
-"""X11 汇总：三臂 EAcc/分层、引用支持率（两口径）、接口调用，以及跨模型对照。
+"""X11 summary: EAcc and layers for the three arms, citation support under both definitions, interface calls,
+and the cross-model comparison.
 
-口径见 X11_预注册卡.md。
+Definitions follow X11_预注册卡.md.
 """
 import csv
 import io
@@ -77,7 +78,7 @@ def load_gold():
 
 
 def support_sets(gold, qid, by_id, by_doc):
-    """返回 (金标片段, 同文档相邻页可接受片段)。"""
+    """Return (gold passages, acceptable adjacent-page passages of the same document)."""
     g = gold.get(qid) or {}
     gold_pids = []
     for grp in (g.get("gold_sets") or {}).get("sufficient") or []:
@@ -106,12 +107,12 @@ def main():
         meta[r["question_id"]] = r
     qids = sorted(byq)
     complete = [q for q in qids if all(a in byq[q] for a in ARMS)]
-    print("记录 %d 条 / 题 %d / 三臂齐全 %d" % (len(rows), len(qids), len(complete)))
+    print("records %d / questions %d / all three arms %d" % (len(rows), len(qids), len(complete)))
 
     by_id, gold, by_doc = load_gold()
     sup = {q: support_sets(gold, q, by_id, by_doc) for q in complete}
 
-    # ---- 逐题 CSV ----
+    # ---- per-question CSV ----
     cols = ["question_id", "company_id", "answerability", "task_type", "question"]
     for a in ARMS:
         cols += ["%s_eacc" % a, "%s_calls" % a, "%s_rounds" % a, "%s_findings" % a,
@@ -132,20 +133,20 @@ def main():
                 if r["answerability"] == "insufficient" or not r["n_findings"]:
                     tag = "NA"
                 elif not cited:
-                    tag = "无引文"
+                    tag = "no-citation"
                 elif cited <= gold_pids:
-                    tag = "严通过"
+                    tag = "strict-pass"
                 elif cited <= ok:
-                    tag = "宽通过"
+                    tag = "loose-pass"
                 else:
-                    tag = "越界"
+                    tag = "out-of-scope"
                 row += [r["eacc"], r["calls"], r["rounds"], r["n_findings"], r["n_rejected"],
                         len(cited), tag, int(bool(r["insufficient"])), r["judge_reason"],
                         (r["answer"] or "")[:300]]
             w.writerow(row)
-    print("写出", pq)
+    print("wrote", pq)
 
-    # ---- 分层 + 引用支持率 ----
+    # ---- layers + citation support ----
     def agg(seg, arm):
         s = [byq[q][arm] for q in seg]
         n = len(s)
@@ -207,14 +208,14 @@ def main():
             for a in ARMS:
                 s = agg(seg, a)
                 (overall if layer == "ALL" else layers.setdefault(layer, {}))[a] = s
-                w.writerow([layer, "总体" if layer == "ALL" else LNAME[layer], a, s["n"],
+                w.writerow([layer, "overall" if layer == "ALL" else LNAME[layer], a, s["n"],
                             s["eacc"], s["support_loose"], s["support_strict"],
                             s["support_any_hit"], s["citation_denom"], s["refusal_rate"],
                             s["mean_calls"], s["mean_rounds"], s["mean_findings"],
                             s["mean_rejected"], s["parse_fail_rate"], s["mean_latency_s"]])
-    print("写出", layer_csv)
+    print("wrote", layer_csv)
 
-    # ---- 模型内配对检验 ----
+    # ---- within-model paired tests ----
     def compare(seg, a, b):
         pairs = [(byq[q][a]["eacc"], byq[q][b]["eacc"]) for q in seg]
         b01 = sum(1 for x, y in pairs if x == 0 and y == 1)
@@ -247,7 +248,7 @@ def main():
                                    [("M4_minus_M1+", "M1+", "M4"),
                                     ("M2_minus_M1+", "M1+", "M2")]}
 
-    # ---- 跨模型对照（同题同臂） ----
+    # ---- cross-model comparison (same question, same arm) ----
     cross = {}
     if os.path.exists(X3RAW):
         x3 = defaultdict(dict)
@@ -271,9 +272,9 @@ def main():
                 "bootstrap": {"mean": round(mean, 4),
                               "ci95": [round(ci[0], 4), round(ci[1], 4)]}}
     else:
-        cross["note"] = "未找到 X3 原始 jsonl，跳过跨模型对照"
+        cross["note"] = "X3 raw jsonl not found; cross-model comparison skipped"
 
-    # ---- 与正文同口径：227 道可回答题上的 EAcc（正文表 3 的分母） ----
+    # ---- as in the manuscript: EAcc over the 227 answerable questions (denominator of Table 3) ----
     q227 = [q for q in complete if meta[q]["answerability"] != "insufficient"]
     e227 = {}
     for a in ARMS:
@@ -292,7 +293,7 @@ def main():
             "p": round(p, 6), "b_only_B": b_, "c_only_A": c_,
             "ci95": [round(ci[0], 4), round(ci[1], 4)]}
 
-    # ---- 失败画像 ----
+    # ---- failure profile ----
     def fail_profile(arm):
         s = [byq[q][arm] for q in complete]
         return {"eacc": round(sum(x["eacc"] for x in s) / len(s), 4),
@@ -306,18 +307,18 @@ def main():
     out = {"meta": {"raw": REL_RAW, "n_rows": len(rows), "n_questions": len(complete),
                     "model": "llama3.1:8b", "judge": "qwen3:8b", "seed": SEED,
                     "bootstrap_n": BOOT,
-                    "support_definition": "宽口径=引文全部落在‘金标充分片段 ∪ 同文档相邻页’；"
-                                          "严口径=引文全部命中金标充分片段；"
-                                          "分母为 answerability≠insufficient 且 findings>0 的题"},
+                    "support_definition": "loose = every citation falls in gold sufficient passages or adjacent pages of the same document; "
+                                          "strict = every citation hits a gold sufficient passage; "
+                                          "denominator: answerability != insufficient and findings > 0"},
            "overall": overall, "layers": layers, "main_comparisons": main_cmp,
            "layer_comparisons": layer_cmp, "cross_model": cross,
            "eacc_227_answerable": {"arms": e227, "comparisons": cmp227,
-                                   "note": "与正文表 3 同口径：只在 227 道可回答题（initial+supplement）"
-                                           "上算 EAcc，不含 45 道证据不足题"},
+                                   "note": "same definition as Table 3: only the 227 answerable questions (initial+supplement) "
+                                           "enter EAcc; the 45 insufficient-evidence questions are excluded"},
            "fail_profile": {a: fail_profile(a) for a in ARMS}}
     pc = os.path.join(RES, "paired_tests.json")
     json.dump(out, io.open(pc, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("写出", pc)
+    print("wrote", pc)
     print(json.dumps(overall, ensure_ascii=False, indent=1))
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "bootstrap_diff_B_minus_A"}
                       for k, v in main_cmp.items()}, ensure_ascii=False, indent=1))

@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""X2 汇总：逐对结果、分类型错误率、McNemar、配对 bootstrap、规则触发/修正/误伤。"""
+"""X2 summary: per-pair results, error rate by perturbation type, McNemar, paired bootstrap, and rule
+trigger / correction / false-positive counts."""
 import csv
 import io
 import json
@@ -35,7 +36,7 @@ def binom_p(b, c):
 
 
 def boot_diff(y_a, y_b, n=10000, seed=SEED):
-    """配对 bootstrap：error_rate(B) - error_rate(A)，负值=错误率下降。"""
+    """Paired bootstrap of error_rate(B) - error_rate(A); a negative value means fewer errors."""
     rng = random.Random(seed)
     N = len(y_a)
     ds = []
@@ -84,7 +85,7 @@ def main():
     pert = [r for r in raw if r.get("scope") == "perturbed"]
     base = [r for r in raw if r.get("scope") == "base"]
 
-    # 逐对结果
+    # per-pair results
     by_pair = defaultdict(dict)
     for r in pert:
         by_pair[r["pair_id"]][r["arm"]] = r
@@ -109,7 +110,7 @@ def main():
         w.writeheader()
         w.writerows(pair_rows)
 
-    # 总体
+    # overall
     overall = {"n_pairs": len(pair_rows), "arms": {}}
     for arm in ("M1", "M4", "M4+rule"):
         rate, ok, n = acc(pert, arm)
@@ -124,7 +125,7 @@ def main():
                                "error_diff_B_minus_A_pp": round((1 - sum(yr) / len(yr) - (1 - sum(y4) / len(y4))) * 100, 2),
                                "bootstrap_error_diff_B_minus_A": boot_diff(y4, yr)}
 
-    # 分类型
+    # by perturbation type
     class_rows = []
     p_for_holm = {}
     for c in CLASSES:
@@ -143,7 +144,7 @@ def main():
             "M1_errors": n - m1ok, "M1_error_rate": round(1 - m1r, 4),
             "M4_errors": n - m4ok, "M4_error_rate": round(1 - m4r, 4),
             "M4rule_errors": n - mrok, "M4rule_error_rate": round(1 - mrr, 4),
-            # 误差率之差（正=后一臂误差更高）；acc() 返回的是准确率，这里换成误差率再相减
+            # difference in error rate (positive = the later arm errs more); acc() returns accuracy, so convert first
             "M1_error_minus_M4_error_pp": round(((1 - m1r) - (1 - m4r)) * 100, 2),
             "M4_error_minus_M4rule_error_pp": round(((1 - m4r) - (1 - mrr)) * 100, 2),
             "b_M4_vs_M1": mc41["b"], "c_M4_vs_M1": mc41["c"], "p_M4_vs_M1": mc41["p"],
@@ -158,7 +159,7 @@ def main():
         w.writeheader()
         w.writerows(class_rows)
 
-    # 原题：去重 base_qid
+    # original questions: unique base_qid
     base_by_q = {}
     for r in base:
         if r["arm"] in ("M1", "M4"):
@@ -185,7 +186,7 @@ def main():
     original = {"n_unique_base": len(base_by_q), "arms": ob,
                 "M4_vs_M1": {"b": b41, "c": c41, "p": round(binom_p(b41, c41), 6)}}
 
-    # 规则触发/修正/误伤
+    # rule triggers / corrections / false positives
     rule = {"triggered_rows": 0, "changed_rows": 0, "by_rule": defaultdict(lambda: {"triggered": 0, "changed": 0,
                                                                                     "corrected": 0, "misfire": 0,
                                                                                     "neutral": 0})}
@@ -216,7 +217,8 @@ def main():
            "original": original, "rule": rule,
            "meta": {"raw": REL_RAW, "n_raw": len(raw), "seed": SEED,
                     "bootstrap_n": 10000,
-                    "note": "主指标为120道扰动题总体错误率；类内n=20为探索性；原题按114个唯一base_qid统计"}}
+                    "note": "main metric is the overall error rate over the 120 perturbed questions; within-type n=20 is exploratory; "
+                 "original questions are counted over 114 unique base_qid"}}
     with io.open(OUT_TEST, "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=1)
 

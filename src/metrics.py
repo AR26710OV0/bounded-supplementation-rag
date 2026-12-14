@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
-"""指标体系：Recall@k / nDCG@k / 完整证据组命中率 / EAcc / ErrIns / 线索 P,R,F1 / Wilcoxon。"""
+"""Metrics: Recall@k, nDCG@k, full-evidence-group hit rate, EAcc, ErrIns, clue precision/recall/F1 and Wilcoxon."""
 import math
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-GAIN = {2: 2.0, 1: 1.0, 0: 0.0}  # 充分=2 部分支持=1 无关=0
+GAIN = {2: 2.0, 1: 1.0, 0: 0.0}  # sufficient = 2, partial support = 1, irrelevant = 0
 
 
 def relevance(pid, gold_sets):
-    """片段相对标准证据组的充分性等级：出现在任一充分组=2，出现在部分支持组=1。"""
+    """Sufficiency grade of a passage against the gold evidence groups: 2 when it appears in any
+    sufficient group, 1 when it appears in a partially supportive group."""
     for g in gold_sets.get("sufficient", []):
         if pid in g:
             return 2
@@ -23,13 +24,13 @@ def relevance(pid, gold_sets):
 def recall_at_k(ranked_ids, gold_sets, k):
     gold = set().union(*gold_sets["sufficient"]) if gold_sets.get("sufficient") else set()
     if not gold:
-        return None  # 证据不足题不适用
+        return None  # not applicable to insufficient-evidence questions
     top = set(ranked_ids[:k])
     return len(gold & top) / len(gold)
 
 
 def group_hit(ranked_ids, gold_sets, k):
-    """完整有效证据组命中率：至少一组充分证据全部进入前 k。"""
+    """Full evidence-group hit rate: at least one sufficient group ranks entirely within the top k."""
     if not gold_sets.get("sufficient"):
         return None
     top = set(ranked_ids[:k])
@@ -61,7 +62,7 @@ def prf(tp, fp, fn):
 
 
 def eacc(judged):
-    """judged: [{correct: bool, supported: bool, answerable: True}, ...]；拒答计入分母。"""
+    """judged: [{correct: bool, supported: bool, answerable: True}, ...]; abstentions stay in the denominator."""
     ans = [j for j in judged if j["answerable"]]
     if not ans:
         return None
@@ -76,7 +77,7 @@ def err_ins(judged):
 
 
 def wilcoxon(paired_a, paired_b):
-    """Wilcoxon 符号秩检验，返回 p 值；样本不足返回 None。"""
+    """Wilcoxon signed-rank test returning the p value, or None when there are too few samples."""
     try:
         from scipy.stats import wilcoxon
         diff = [a - b for a, b in zip(paired_a, paired_b) if a is not None and b is not None]

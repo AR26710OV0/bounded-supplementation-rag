@@ -1,10 +1,12 @@
 # -*- coding: utf-8 -*-
-"""X3 汇总：逐题 CSV、分层结果 CSV、配对检验 JSON。
+"""X3 summary: per-question CSV, layered-results CSV and paired-test JSON.
 
-口径见 X3_预注册卡.md：
-- 主指标 272 题总体 EAcc；分层按 gold.answerability（initial/supplement/insufficient）。
-- 三个配对对比：M1+_bm25−M1+_fused、M4_bm25−M4_fused（主）、M4_fused−M1+_fused（参考）。
-- McNemar 精确二项（b/c 不一致对）+ 10,000 次配对 bootstrap 的差值 95% CI；三个对比 Holm 校正。
+Definitions follow X3_预注册卡.md:
+- main metric: overall EAcc over the 272 questions; layers follow gold.answerability
+  (initial/supplement/insufficient).
+- three paired comparisons: M1+_bm25 vs M1+_fused, M4_bm25 vs M4_fused (primary), M4_fused vs M1+_fused (reference).
+- exact binomial McNemar on discordant pairs plus 10,000 paired bootstraps for the 95% CI of the difference;
+  Holm correction across the three comparisons.
 """
 import csv
 import io
@@ -40,7 +42,7 @@ def mcnemar(b, c):
 
 
 def boot_diff(pairs, n=BOOT, seed=SEED):
-    """pairs: [(a_correct, b_correct)]；返回 b−a 的均值与 95% CI。"""
+    """pairs: [(a_correct, b_correct)]; return the mean of b-a with its 95% CI."""
     rnd = random.Random(seed)
     diffs = []
     m = len(pairs)
@@ -76,9 +78,9 @@ def main():
         meta[r["question_id"]] = r
     qids = sorted(byq)
     complete = [q for q in qids if all(a in byq[q] for a in ARMS)]
-    print("记录 %d 条 / 题 %d / 四臂齐全 %d" % (len(rows), len(qids), len(complete)))
+    print("records %d / questions %d / all four arms %d" % (len(rows), len(qids), len(complete)))
 
-    # ---- 逐题 CSV ----
+    # ---- per-question CSV ----
     path_pq = os.path.join(RES, "per_question.csv")
     cols = ["question_id", "company_id", "answerability", "task_type", "question"]
     for a in ARMS:
@@ -96,9 +98,9 @@ def main():
                 row += [r["eacc"], r["calls"], r["ctx_n"], "%d/%d" % (r["gold_hit"], r["gold_n"]),
                         int(bool(r["insufficient"])), r["judge_reason"], (r["answer"] or "")[:400]]
             w.writerow(row)
-    print("写出", path_pq)
+    print("wrote", path_pq)
 
-    # ---- 分层结果 ----
+    # ---- layered results ----
     def agg(seg, arm):
         s = [byq[q][arm] for q in seg]
         n = len(s)
@@ -122,16 +124,16 @@ def main():
             for a in ARMS:
                 s = agg(seg, a)
                 if s:
-                    w.writerow([layer, "总体" if layer == "ALL" else LNAME[layer], a, s["n"],
+                    w.writerow([layer, "overall" if layer == "ALL" else LNAME[layer], a, s["n"],
                                 s["eacc"], s["refusal_rate"], s["mean_calls"], s["mean_ctx_n"],
                                 s["gold_recall"], s["mean_latency_s"]])
-    print("写出", path_layer)
+    print("wrote", path_layer)
 
-    # ---- 配对检验 ----
+    # ---- paired tests ----
     def compare(seg, a, b):
         pairs = [(byq[q][a]["eacc"], byq[q][b]["eacc"]) for q in seg]
-        b01 = sum(1 for x, y in pairs if x == 0 and y == 1)   # a错b对
-        c10 = sum(1 for x, y in pairs if x == 1 and y == 0)   # a对b错
+        b01 = sum(1 for x, y in pairs if x == 0 and y == 1)   # a wrong, b right
+        c10 = sum(1 for x, y in pairs if x == 1 and y == 0)   # a right, b wrong
         p, b_, c_ = mcnemar(b01, c10)
         mean, ci = boot_diff(pairs)
         ea = sum(x for x, _ in pairs) / len(pairs)
@@ -159,7 +161,7 @@ def main():
             [("M1+_bm25_minus_M1+_fused", "M1+_fused", "M1+_bm25"),
              ("M4_bm25_minus_M4_fused", "M4_fused", "M4_bm25")]}
 
-    # 方向：谁更常答错（按失败类型粗分）
+    # direction: which arm errs more often (coarse split by failure type)
     def fail_profile(arm):
         s = [byq[q][arm] for q in complete]
         return {"eacc": round(sum(x["eacc"] for x in s) / len(s), 4),
@@ -171,15 +173,15 @@ def main():
 
     out = {"meta": {"raw": REL_RAW, "n_rows": len(rows), "n_questions": len(complete),
                     "seed": SEED, "bootstrap_n": BOOT,
-                    "note": "主指标 272 题总体 EAcc；分层按 D04 answerability；"
-                            "M4 两臂使用 m4fix 千分位修复（见预注册卡修订 1）"},
+                    "note": "main metric: overall EAcc over the 272 questions; layers follow D04 answerability; "
+                            "both M4 arms use the m4fix thousands-separator repair (see preregistration amendment 1)"},
            "overall": {a: agg(complete, a) for a in ARMS},
            "main_comparisons": main_cmp,
            "layer_comparisons": layer_cmp,
            "fail_profile": {a: fail_profile(a) for a in ARMS}}
     path_cmp = os.path.join(RES, "paired_tests.json")
     json.dump(out, io.open(path_cmp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print("写出", path_cmp)
+    print("wrote", path_cmp)
     print(json.dumps(out["overall"], ensure_ascii=False, indent=1))
     print(json.dumps({k: {kk: vv for kk, vv in v.items() if kk != "bootstrap_diff_B_minus_A"}
                       for k, v in main_cmp.items()}, ensure_ascii=False, indent=1))

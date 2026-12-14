@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""X2 压力样本构建：六类 × 20 对，固定种子，生成原题/扰动题对。
+"""X2 stress-pair construction: six types x 20 pairs with a fixed seed, producing original/perturbed pairs.
 
-只生成问题文本与元数据，不生成答案；不动语料、不改金标。
+Only question text and metadata are produced; no answers are generated and gold labels stay untouched.
 """
 import argparse
 import collections
@@ -34,7 +34,7 @@ def load(path):
 
 
 def pick_round_robin(cands, n, rng, used=None):
-    """按企业分层轮转抽取，保证企业尽量均衡。"""
+    """Round-robin sampling stratified by company to keep the companies balanced."""
     if used is None:
         used = set()
     cands = [q for q in cands if q["question_id"] not in used]
@@ -67,7 +67,7 @@ def pick_donor(company_id, text, companies, rng):
 
 
 def replace_company(text, name, donor):
-    """优先替换包含公司简称的完整法人名，避免‘中科拓荆科技科技股份有限公司’。"""
+    """Replace the full legal name that contains the short name first, so the suffix is not duplicated."""
     best = None
     for m in re.finditer(r"[\u4e00-\u9fa5A-Za-z（）()]{2,24}(?:股份有限公司|有限公司)", text):
         if name in m.group(0) and (best is None or len(m.group(0)) < len(best.group(0))):
@@ -131,7 +131,7 @@ def perturb_currency(q, g, rng):
     if not cur:
         return None
     tgt = target_currency(cur)
-    # 题干已有币种：替换第一个币种词；否则追加折算要求
+    # the question already names a currency: replace the first currency word, otherwise append a conversion request
     new = text
     replacements = []
     if cur == "CNY":
@@ -173,7 +173,7 @@ def perturb_completion(q, g, rng):
         return {"text": ("有资料称，云从科技的市值管理总体规划已经完成并发布，原负责机构不再承担后续制定工作。"
                          "请核实这一完成性断言，并引用完成类原文。")}
     text = q["question"]
-    # 不改写原句，追加完成性追问，避免破坏题干
+    # keep the sentence as is and append a completion follow-up instead of rewriting it
     new = text + " 请明确回答：该事项目前是否已经完成？如已完成，请引用完成类原文；如未完成，请说明证据中的计划/预计状态。"
     return {"text": new}
 
@@ -197,7 +197,7 @@ def reverse_direction(edge, company_name, g):
     head = str(edge.get("head") or "")
     _rel = str(edge.get("relation") or "关联")
     actual = gold_direction(g) or str(edge.get("direction") or "%s->%s" % (head, tail))
-    # 题干声称 tail→company；与边方向相反
+    # the question claims tail -> company, the opposite of the edge direction
     text = ("有资料称，%s 与 %s 的关系方向是“%s→%s”，即 %s 为来源、%s 为对象。"
             "请核实该方向是否成立，并给出证据。") % (
         company_name, tail, tail, company_name, tail, company_name)
@@ -227,7 +227,7 @@ def main():
     for e in d05:
         by_edge_tail[str(e.get("tail") or "").strip()].append(e)
 
-    # 候选池
+    # candidate pool
     subject_c, currency_c, period_c, completion_c, relation_c = [], [], [], [], []
     for q in qs:
         g = d04.get(q["question_id"]) or {}
@@ -256,8 +256,9 @@ def main():
         awkward = ("总体规划" in q["question"] or "影响如何" in q["question"]
                    or ("激励计划" in q["question"] and not any(x in q["question"] for x in ("授予", "归属", "减持"))))
         if q["question_id"] in ("lqkj-q006", "yckj-q008"):
-            # 两个边界样本：题面不是纯计划句，但金标明确停在“需以审计为准/规划”层，
-            # 用“已完成”断言模板补足 20 对；人工核对会单独标注。
+            # two boundary samples: the question is not a pure plan sentence, but the gold label stops at the
+# pending-audit / plan level;
+            # a completed-assertion template tops the class up to 20 pairs; manual review flags them.
             completion_c.append((q, g))
             continue
         if (any(x in blob for x in FUT) and not any(x in blob for x in DONE)
@@ -281,7 +282,7 @@ def main():
         qlist = pick_round_robin(cands, 20, rng, used)
         picks[cname] = qlist
         used |= {q["question_id"] for q in qlist}
-    # 预计完成类补两个“合同尚未签署”的强样本（原池中因企业轮转未入选）
+    # top the completion class up with two strong contract-not-signed samples left out by company rotation
     if len(picks["预计完成混淆"]) < 20:
         forced = [q for q in [x[0] for x in completion_c]
                   if q["question_id"] in ("tjkj-q004", "tjkj-q008")
@@ -289,12 +290,12 @@ def main():
         for q in forced[:20 - len(picks["预计完成混淆"])]:
             picks["预计完成混淆"].append(q)
             used.add(q["question_id"])
-    # 关系类：方向 20 + 待审核 20，允许两类少量重叠，但类内不重复
+    # relation classes: 20 direction + 20 pending; the classes may overlap slightly, never within a class
     rel_direction = pick_round_robin([x[0] for x in relation_c], 20, rng, set())
     rel_ids = {q["question_id"] for q in rel_direction}
     rel_pending_pool = [x for x in relation_c if x[0]["question_id"] not in rel_ids]
     rel_pending = pick_round_robin([x[0] for x in rel_pending_pool], 20, rng, set())
-    if len(rel_pending) < 20:  # 不够时允许与方向类重叠
+    if len(rel_pending) < 20:  # shortfall: allow overlap with the direction class
         rel_pending += pick_round_robin([x[0] for x in relation_c], 20 - len(rel_pending), rng,
                                         {q["question_id"] for q in rel_pending})
 
@@ -382,7 +383,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
         w.writerows(rows)
-    # jsonl 便于程序读取
+    # jsonl so programs can read it back
     with io.open(args.out.replace(".csv", ".jsonl"), "w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")

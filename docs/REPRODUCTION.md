@@ -195,4 +195,4 @@ of `config == 1` is used, matching the manuscript's frozen pipeline.
 | `ModuleNotFoundError: rank_bm25` | install `rank-bm25` |
 | Figures show missing glyphs | install a CJK font; the shipped figures are English-only |
 | `FileNotFoundError: data/D09_predictions.jsonl` | run from the repository root, not from `analysis/` |
-| Table 6 XD full-group 51.3 vs 51.4 | display rounding of 51.35 %, within tolerance |
+| Table 6 values differ from an older copy of the manuscript | the v10.0 script reused the top-10 page set for the @5 column; v10.1 recomputes full-group@5 with k = 5 from `results/ext/expansion_eval_v3_per_question.csv` |

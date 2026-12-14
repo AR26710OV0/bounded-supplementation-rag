@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""X1 页向量缓存：按企业编码 bge-base-zh-v1.5 页向量。
+"""X1 page-vector cache: encode page vectors per company with bge-base-zh-v1.5.
 
-用法：
+Usage:
   python x1_embed.py --dataset 125
   python x1_embed.py --dataset 144
   python x1_embed.py --dataset 272

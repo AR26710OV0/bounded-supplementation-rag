@@ -1,39 +1,224 @@
 {
-  "source": "Journal of Information Science, v10.0 (11 December 2026), Tables 2-6",
-  "note": "Reference values parsed from the manuscript. reproduce_all_tables.py recomputes every cell it can from released artifacts and compares with these numbers; cells that cannot be reconstructed from the public release are marked as reference-only.",
-  "table2_retrieval": [
-    {"method": "R1 BM25", "recall5": 0.872, "recall10": 0.930, "ndcg5": 0.723, "group_hit5": 0.872},
-    {"method": "R2 vector only", "recall5": 0.714, "recall10": 0.775, "ndcg5": 0.576, "group_hit5": 0.714},
-    {"method": "R3 keyword rules", "recall5": 0.833, "recall10": 0.907, "ndcg5": 0.671, "group_hit5": 0.833},
-    {"method": "R4 fusion (this paper)", "recall5": 0.846, "recall10": 0.916, "ndcg5": 0.695, "group_hit5": 0.846}
-  ],
-  "table3_main": [
-    {"method": "M1",     "eacc": 30.8, "clue_p": 94.1, "clue_r": 32.0, "clue_f1": 0.478, "errins": 2.2, "citation": 57.5},
-    {"method": "M1+",    "eacc": 55.9, "clue_p": 96.9, "clue_r": 62.0, "clue_f1": 0.756, "errins": 2.2, "citation": 85.3},
-    {"method": "M2",     "eacc": 53.7, "clue_p": 97.0, "clue_r": 64.0, "clue_f1": 0.771, "errins": 2.2, "citation": 83.0},
-    {"method": "M3",     "eacc": 30.4, "clue_p": 94.1, "clue_r": 32.0, "clue_f1": 0.478, "errins": 2.2, "citation": 58.0},
-    {"method": "M4",     "eacc": 52.9, "clue_p": 93.9, "clue_r": 62.0, "clue_f1": 0.747, "errins": 4.4, "citation": 80.2},
-    {"method": "B",      "eacc": 52.9, "clue_p": 93.9, "clue_r": 62.0, "clue_f1": 0.747, "errins": 4.4, "citation": 80.6},
-    {"method": "C",      "eacc": 30.8, "clue_p": 94.1, "clue_r": 32.0, "clue_f1": 0.478, "errins": 2.2, "citation": 60.8},
-    {"method": "G_OFF",  "eacc": 52.4, "clue_p": 93.9, "clue_r": 62.0, "clue_f1": 0.747, "errins": 4.4, "citation": 78.5},
-    {"method": "NO_DIV", "eacc": 52.9, "clue_p": 93.9, "clue_r": 62.0, "clue_f1": 0.747, "errins": 4.4, "citation": 80.2}
-  ],
-  "table4_budget": [
-    {"budget": "No supplementation",      "eacc": 30.8, "errins": 2.2, "rounds": 1.00, "interface_calls": 1.00},
-    {"budget": "At most one round",       "eacc": 52.0, "errins": 4.4, "rounds": 1.46, "interface_calls": 2.01},
-    {"budget": "At most two rounds (M4)", "eacc": 52.9, "errins": 4.4, "rounds": 1.56, "interface_calls": 2.11}
-  ],
-  "table5_stress": [
-    {"type": "subject substitution",      "m1": 40, "m4": 40},
-    {"type": "currency / unit change",    "m1": 100, "m4": 100},
-    {"type": "reporting-period shift",    "m1": 60, "m4": 80},
-    {"type": "planned vs completed",      "m1": 40, "m4": 60},
-    {"type": "direction reversal",        "m1": 40, "m4": 40},
-    {"type": "pending-status oversight",  "m1": 80, "m4": 100}
-  ],
-  "table5_paraphrase": {"m1": 11.1, "m4": 13.3},
-  "table6_expansion": {
-    "144": {"all": [0.565, 0.668, 41.0], "MH": [0.558, 0.643, 37.4], "XD": [0.586, 0.739, 51.4], "n_all": 144, "n_mh": 107, "n_xd": 37},
-    "125": {"all": [0.601, 0.692, 48.0], "MH": [0.610, 0.693, 50.0], "XD": [0.588, 0.690, 44.9], "n_all": 125, "n_mh": 76, "n_xd": 49}
+ "source": "Journal of Information Science, v10.0 (11 December 2026), Tables 2-6",
+ "note": "Reference values parsed from the manuscript. reproduce_all_tables.py recomputes every cell it can from released artifacts and compares with these numbers; cells that cannot be reconstructed from the public release are marked as reference-only.  Table 6 values are ordered [page Recall@5, page Recall@10, full-group@5 %, full-group@10 %]; full-group@k is the share of questions whose required pages all appear among the top-k retrieved pages (recall@k == 1).",
+ "table2_retrieval": [
+  {
+   "method": "R1 BM25",
+   "recall5": 0.872,
+   "recall10": 0.93,
+   "ndcg5": 0.723,
+   "group_hit5": 0.872
+  },
+  {
+   "method": "R2 vector only",
+   "recall5": 0.714,
+   "recall10": 0.775,
+   "ndcg5": 0.576,
+   "group_hit5": 0.714
+  },
+  {
+   "method": "R3 keyword rules",
+   "recall5": 0.833,
+   "recall10": 0.907,
+   "ndcg5": 0.671,
+   "group_hit5": 0.833
+  },
+  {
+   "method": "R4 fusion (this paper)",
+   "recall5": 0.846,
+   "recall10": 0.916,
+   "ndcg5": 0.695,
+   "group_hit5": 0.846
   }
+ ],
+ "table3_main": [
+  {
+   "method": "M1",
+   "eacc": 30.8,
+   "clue_p": 94.1,
+   "clue_r": 32.0,
+   "clue_f1": 0.478,
+   "errins": 2.2,
+   "citation": 57.5
+  },
+  {
+   "method": "M1+",
+   "eacc": 55.9,
+   "clue_p": 96.9,
+   "clue_r": 62.0,
+   "clue_f1": 0.756,
+   "errins": 2.2,
+   "citation": 85.3
+  },
+  {
+   "method": "M2",
+   "eacc": 53.7,
+   "clue_p": 97.0,
+   "clue_r": 64.0,
+   "clue_f1": 0.771,
+   "errins": 2.2,
+   "citation": 83.0
+  },
+  {
+   "method": "M3",
+   "eacc": 30.4,
+   "clue_p": 94.1,
+   "clue_r": 32.0,
+   "clue_f1": 0.478,
+   "errins": 2.2,
+   "citation": 58.0
+  },
+  {
+   "method": "M4",
+   "eacc": 52.9,
+   "clue_p": 93.9,
+   "clue_r": 62.0,
+   "clue_f1": 0.747,
+   "errins": 4.4,
+   "citation": 80.2
+  },
+  {
+   "method": "B",
+   "eacc": 52.9,
+   "clue_p": 93.9,
+   "clue_r": 62.0,
+   "clue_f1": 0.747,
+   "errins": 4.4,
+   "citation": 80.6
+  },
+  {
+   "method": "C",
+   "eacc": 30.8,
+   "clue_p": 94.1,
+   "clue_r": 32.0,
+   "clue_f1": 0.478,
+   "errins": 2.2,
+   "citation": 60.8
+  },
+  {
+   "method": "G_OFF",
+   "eacc": 52.4,
+   "clue_p": 93.9,
+   "clue_r": 62.0,
+   "clue_f1": 0.747,
+   "errins": 4.4,
+   "citation": 78.5
+  },
+  {
+   "method": "NO_DIV",
+   "eacc": 52.9,
+   "clue_p": 93.9,
+   "clue_r": 62.0,
+   "clue_f1": 0.747,
+   "errins": 4.4,
+   "citation": 80.2
+  }
+ ],
+ "table4_budget": [
+  {
+   "budget": "No supplementation",
+   "eacc": 30.8,
+   "errins": 2.2,
+   "rounds": 1.0,
+   "interface_calls": 1.0
+  },
+  {
+   "budget": "At most one round",
+   "eacc": 52.0,
+   "errins": 4.4,
+   "rounds": 1.46,
+   "interface_calls": 2.01
+  },
+  {
+   "budget": "At most two rounds (M4)",
+   "eacc": 52.9,
+   "errins": 4.4,
+   "rounds": 1.56,
+   "interface_calls": 2.11
+  }
+ ],
+ "table5_stress": [
+  {
+   "type": "subject substitution",
+   "m1": 40,
+   "m4": 40
+  },
+  {
+   "type": "currency / unit change",
+   "m1": 100,
+   "m4": 100
+  },
+  {
+   "type": "reporting-period shift",
+   "m1": 60,
+   "m4": 80
+  },
+  {
+   "type": "planned vs completed",
+   "m1": 40,
+   "m4": 60
+  },
+  {
+   "type": "direction reversal",
+   "m1": 40,
+   "m4": 40
+  },
+  {
+   "type": "pending-status oversight",
+   "m1": 80,
+   "m4": 100
+  }
+ ],
+ "table5_paraphrase": {
+  "m1": 11.1,
+  "m4": 13.3
+ },
+ "table6_expansion": {
+  "144": {
+   "all": [
+    0.565,
+    0.668,
+    25.0,
+    41.0
+   ],
+   "MH": [
+    0.558,
+    0.643,
+    26.2,
+    37.4
+   ],
+   "XD": [
+    0.586,
+    0.739,
+    21.6,
+    51.4
+   ],
+   "n_all": 144,
+   "n_mh": 107,
+   "n_xd": 37
+  },
+  "125": {
+   "all": [
+    0.601,
+    0.692,
+    36.0,
+    48.0
+   ],
+   "MH": [
+    0.61,
+    0.693,
+    39.5,
+    50.0
+   ],
+   "XD": [
+    0.588,
+    0.69,
+    30.6,
+    44.9
+   ],
+   "n_all": 125,
+   "n_mh": 76,
+   "n_xd": 49
+  }
+ }
 }

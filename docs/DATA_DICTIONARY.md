@@ -170,7 +170,7 @@ last row with `config == 1`. `D10` mirrors `D09` one-to-one on the same key.
 |---|---|
 | `e1/` | per-question retrieval records for R1–R4 |
 | `e5/` | stress-perturbation records and summary |
-| `ext/` | `expansion_144.json`, `expansion_125.json` — page-level expansion metrics |
+| `ext/` | `expansion_eval_v3_per_question.csv` — per-question page-level expansion records (Table 6 source); `expansion_144.json`, `expansion_125.json` keep the v2 summaries and are no longer used for Table 6 |
 | `x1/` | per-question page-level records and per-dataset summary |
 | `x2/` | `raw_per_question.jsonl`, `per_pair.csv`, `summary.json` |
 | `x3/` | `per_question.csv`, `by_layer.csv`, `paired_tests.json` |

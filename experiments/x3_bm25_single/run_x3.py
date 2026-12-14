@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""X3 端到端四臂运行器：M1+ / M4 × 融合 / BM25 单路，同一批 272 道测试题。
+"""X3 end-to-end four-arm runner: M1+ / M4 x fused / BM25-only over the same 272 test questions.
 
-臂（2×2，只动检索器）：
-  M1+_fused : 全库单轮（初始池∪补充池）+ 三路加权 RRF
-  M1+_bm25  : 全库单轮 + BM25 单路
-  M4_fused  : 初始池起步 + 缺口驱动补证≤2轮（补充池）+ 引用校验 + 逐字复核 + 图谱注入，融合检索
-  M4_bm25   : 同上，检索与补证全走 BM25 单路
+Arms (2x2, only the retriever changes):
+  M1+_fused : single pass over the full pool (initial + supplement) with three-channel weighted RRF
+  M1+_bm25  : single pass over the full pool with BM25 only
+  M4_fused  : start from the initial pool, gap-driven supplementation up to 2 rounds (supplement pool), citation
+            verification, verbatim check, graph injection, fused retrieval
+  M4_bm25   : as above, with retrieval and supplementation on BM25 only
 
-口径与冻结项见 X3_预注册卡.md。生成/判定均走本地 Ollama qwen3:8b。
-断点续跑：按 (question_id, arm) 去重，已落盘的不再调用。
+Definitions and frozen items follow X3_预注册卡.md. Generation and judging use a local Ollama qwen3:8b.
+Resume: deduplicate by (question_id, arm); records already on disk are not re-run.
 """
 import argparse
 import io
@@ -34,7 +35,7 @@ D05 = os.path.join(DATA, "D05_graph_snapshot.jsonl")
 MODEL = "qwen3:8b"
 JUDGE = "qwen3:8b"
 
-# (臂名, method, 索引模式, 检索器键)
+# (arm, method, index mode, retriever key)
 ARMS = [
     ("M1+_fused", "M1", "full", "fused"),
     ("M1+_bm25", "M1", "full", "bm25"),
@@ -44,8 +45,8 @@ ARMS = [
 
 
 class BM25Only:
-    """BM25 单路适配器：把 (pid, score) 补成 (pid, score, rank)，并施加与融合臂一致的
-    同文档片段上限（doc_cap=3），保证两臂只差排序器。"""
+    """BM25-only adapter: extend (pid, score) to (pid, score, rank) and apply the same per-document
+    passage cap as the fused arm (doc_cap=3), so the two arms differ only in the ranker."""
 
     def __init__(self, bm, by_id, doc_cap=3):
         self.bm, self.by_id, self.doc_cap = bm, by_id, doc_cap
@@ -68,7 +69,7 @@ class BM25Only:
 
 
 def build(cid, D, index, kind):
-    """kind=fused 走 exp_common；kind=bm25 只建 BM25（跳过向量模型，省时）。"""
+    """kind=fused goes through exp_common; kind=bm25 builds BM25 only (skips the vector model to save time)."""
     pool = D["pools"].get(cid) or {}
     if kind == "fused":
         return exp_common.build_retrievers(cid, D["d02"], D["pools"], D["meta_by_doc"],
@@ -138,7 +139,7 @@ def main():
         for r in common.read_jsonl(args.out):
             done.add((r.get("question_id"), r.get("arm")))
     f = io.open(args.out, "a", encoding="utf-8")
-    common.log("X3 四臂：%d 题 × %d 臂；已完成 %d 条" % (len(qs), len(arms), len(done)))
+    common.log("X3 four arms: %d questions x %d arms; %d records already done" % (len(qs), len(arms), len(done)))
 
     cache = {}
     t_start = time.time()
@@ -153,14 +154,14 @@ def main():
         for arm, method, index, kind in todo:
             key = (cid, index, kind)
             if key not in cache:
-                common.log("  构建检索器 %s %s %s" % (cid, index, kind))
+                common.log("  building retriever %s %s %s" % (cid, index, kind))
                 cache[key] = build(cid, D, index, kind)
             ret = cache[key]
             supp = None
             if method == "M4":
                 skey = (cid, "supplement", kind)
                 if skey not in cache:
-                    common.log("  构建补充池 %s %s" % (cid, kind))
+                    common.log("  building supplement pool %s %s" % (cid, kind))
                     cache[skey] = build(cid, D, "supplement", kind)
                 supp = cache[skey][kind]
             t0 = time.time()
@@ -202,7 +203,7 @@ def main():
             n_done_this += 1
             if n_done_this % 20 == 0:
                 el = time.time() - t_start
-                common.log("[%d/%d] %s %s EAcc=%d (%.1fs) 已跑 %d 条，用时 %.0f 分"
+                common.log("[%d/%d] %s %s EAcc=%d (%.1fs) %d records done, %.0f min elapsed"
                            % (i, len(qs), q["question_id"], arm, eacc,
                               rec["latency_s"], n_done_this, el / 60))
     f.close()
@@ -212,7 +213,7 @@ def main():
             "elapsed_min": round((time.time() - t_start) / 60, 1)}
     json.dump(meta, io.open(os.path.join(RESULTS, "X3_运行元数据.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
-    common.log("done: %s（本轮新增 %d 条）" % (args.out, n_done_this))
+    common.log("done: %s (%d new records)" % (args.out, n_done_this))
 
 
 if __name__ == "__main__":

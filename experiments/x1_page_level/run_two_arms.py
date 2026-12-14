@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
-"""X1 两臂跑分：扩池（A） vs 扩池 + bge-reranker-base 页级重排（B）。
+"""X1 two-arm run: pooled retrieval (A) versus pooled retrieval plus bge-reranker-base page-level reranking (B).
 
-用法示例：
+Example:
   python x1_run.py --dataset 272 --split dev --depth 20
   python x1_run.py --dataset 272 --split dev --depth 50
   python x1_run.py --dataset 272 --split test --depth 50
@@ -76,7 +76,8 @@ def page_chunks(text):
         return [""]
     if len(t) <= 650:
         return [t]
-    # 预注册口径：600 字窗口、500 字步长；长页最多取 3 块（首/中/尾），控制 CPU 预算
+    # Preregistered setting: 600-character window, 500-character stride; long pages yield at most 3 blocks
+# (head / middle / tail) to bound CPU cost
     chunks = [t[i:i + 600] for i in range(0, len(t), 500)]
     if len(chunks) > 3:
         idx = sorted({0, round((len(chunks) - 1) / 2), len(chunks) - 1})
@@ -231,7 +232,7 @@ def main():
 
     print("[load] %s split=%s pages=%d questions=%d depth=%d" % (args.dataset, args.split, len(pages), len(questions), args.depth), flush=True)
 
-    # BM25 索引：每家企业一份
+    # BM25 index: one per company
     bm25 = {}
     page_by_id = {}
     for company, ps in by_company.items():
@@ -241,7 +242,7 @@ def main():
             page_by_id[p["page_id"]] = p
     print("[bm25] companies=%d" % len(bm25), flush=True)
 
-    # 向量模型只用于 query；页向量从缓存读
+    # The vector model is used for the query only; page vectors are read from the cache
     torch.set_num_threads(min(16, os.cpu_count() or 8))
     emb_model = SentenceTransformer(EMB_MODEL, device="cpu")
     emb_model.max_seq_length = 384
@@ -269,7 +270,7 @@ def main():
             })
             continue
 
-        # 融合扩池
+        # Fused pooling
         scores = collections.defaultdict(float)
         bm_scores = bm25[company].get_scores(tokenize(q["question"]))
         bm_order = np.argsort(-bm_scores)[:TOP_EACH]
@@ -292,7 +293,7 @@ def main():
         pool_pages = [page_by_id[pid] for pid in pool if pid in page_by_id]
         a_top5 = pool[:5]
 
-        # B 臂：交叉编码器页级重排
+        # Arm B: cross-encoder page-level reranking
         rs = reranker.score_pages(q["question"], [p["text"] for p in pool_pages], batch_size=64)
         order = sorted(range(len(pool_pages)), key=lambda i: (-rs[i], i))
         b_top5 = [pool_pages[i]["page_id"] for i in order[:5]]

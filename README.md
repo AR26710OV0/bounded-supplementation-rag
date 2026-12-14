@@ -39,7 +39,7 @@ online supplementation (bounded vs fixed) and citation governance.
 
 ```
 .
-├── src/                     core library (retrieval, fusion, pipeline, judging, cost log)
+├── src/                     core library (retrieval, fusion, pipeline, judge, cost log)
 ├── data/                    frozen dataset release (see docs/DATA_DICTIONARY.md)
 │   ├── D01 … D07, D09 … D11  corpus manifest, passages, questions, gold evidence,
 │   │                         graph snapshot, supplement and run manifests,
@@ -63,6 +63,7 @@ online supplementation (bounded vs fixed) and citation governance.
 │   └── reproduce_all_tables.py     checklist entry point (wraps analysis/)
 ├── expected/paper_tables_v10.json  expected cell values transcribed from the manuscript
 ├── results/                        per-question records and reproduced tables
+│   └── ext/                        expansion-layer per-question records (Table 6)
 ├── figures/                        fig_framework_en.*, fig_pipeline_en.*
 └── docs/                           reproduction notes, data dictionary, judging protocol
 ```
@@ -102,7 +103,7 @@ for percentages, 0.0015 for ratios, 0.006 for round counts.
 | Table 3 — main results and ablations | `data/D09`, `D10` | `analysis/reproduce_all_tables.py` | EAcc, ErrIns and citation support recomputed for M1–M4, B, C, G_OFF, NO_DIV; **M1+ row and the Clue P/R/F1 columns are reference values** (see §5) |
 | Table 4 — answer budget | `data/D09` (`trace.rounds`, `trace.calls`) | `analysis/reproduce_all_tables.py` | answer rounds and generation calls recomputed; interface calls are reference values |
 | Table 5 — stress perturbations | `data/e5/pairs_75.jsonl`, `results/e5/*` | `experiments/e5_stress/analyze_stress.py`; aggregated by `analysis/reproduce_all_tables.py` | all 12 stress cells recomputed; 45-pair paraphrase flip rates 11.1/13.3 recomputed from `correct`-label changes |
-| Table 6 — page-level expansion (144 / 125) | `results/ext/expansion_144.json`, `expansion_125.json` | `analysis/reproduce_all_tables.py` | all 18 cells recomputed (one 51.35 → 51.3/51.4 display rounding) |
+| Table 6 — page-level expansion (144 / 125) | `results/ext/expansion_eval_v3_per_question.csv` | `analysis/reproduce_all_tables.py` | all 24 cells recomputed (recall@5, recall@10, full-group@5 %, full-group@10 %) |
 | Figures 1–2 | — | `analysis/make_figures.py` | redrawn from the manuscript layout |
 
 Key definitions (identical to the manuscript):
@@ -118,6 +119,17 @@ Key definitions (identical to the manuscript):
 - **Paraphrase flip** — share of the 45 paraphrase pairs whose `correct` label
   differs from the original question's label at config 1; 5/45 (M1) and 6/45
   (M4), i.e. 11.1% and 13.3%.
+- **Full-group@k** — share of questions whose required pages all appear among
+  the top-k retrieved pages, which is the same as recall@k = 1. The v10.0
+  evaluation script reused the top-10 page set for both the @5 and the @10
+  column, so the released `@5` column of Table 6 was in fact an @10 value. The
+  values were recomputed with the corrected criterion and the v10.1 manuscript
+  reports 25.0 / 26.2 / 21.6 % (@5) and 41.0 / 37.4 / 51.4 % (@10) for the 144
+  set and 36.0 / 39.5 / 30.6 % (@5) and 48.0 / 50.0 / 44.9 % (@10) for the 125
+  set. This repository now reproduces those values from
+  `results/ext/expansion_eval_v3_per_question.csv`; the older
+  `results/ext/expansion_*.json` summaries keep the v2 columns and are no longer
+  used for Table 6.
 
 ## 5. Scope and known limits of the release
 
@@ -185,3 +197,15 @@ While the manuscript is under review, cite the archived dataset:
 ```
 
 See `CITATION.cff` for the machine-readable form.
+
+## 10. Version history
+
+- **v1.0.1** (2026-12-14) — Table 6 recomputed under the corrected full-group@k
+  criterion and the expected values updated; `results/ext/expansion_eval_v3_per_question.csv`
+  added; `src/judge.py` (rule annotator + reviewer model + tie-break) added;
+  `analysis/make_figures.py` replaced by the actual source of the two manuscript
+  figures; missing `import sys` in `experiments/x1_page_level/run_two_arms.py`
+  fixed; `ZJ_` environment prefix renamed to `RAG_`; module docstrings, comments,
+  CLI help and log strings translated to English, with prompt and data strings
+  left in Chinese.
+- **v1.0** (2026-12-12) — first anonymised submission release.

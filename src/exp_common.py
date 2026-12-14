@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""实验共用框架：数据加载、按企业构建检索器（D0 初始池 / D+ 补充池）、运行清单与断点。"""
+"""Shared experiment framework: data loading, per-company retriever construction (D0 initial pool, D+ supplement
+pool), run manifests and resume."""
 import os
 import sys
 
@@ -29,11 +30,11 @@ def company_passages(d02, cid):
 
 
 def build_retrievers(cid, d02, pools, meta_by_doc, index="initial", diversity=True):
-    """构建一个企业的检索器组合。
+    """Build the retriever bundle of one company.
 
-    index: initial → D0 池（管线初始检索）；supplement → D+ 池（补证搜索）；
-           full → 全库（E1 检索对比）。
-    diversity: False → 多样性移除消融（同文档片段上限关闭）。
+    index: initial -> D0 pool (pipeline initial retrieval); supplement -> D+ pool (supplement search);
+           full -> the whole corpus (E1 retrieval comparison).
+    diversity: False -> diversity-removal ablation (the per-document passage cap is disabled).
     """
     pool = pools.get(cid) or {}
     if index == "initial":
@@ -55,7 +56,7 @@ def build_retrievers(cid, d02, pools, meta_by_doc, index="initial", diversity=Tr
 
 
 def freeze_manifest(tag, methods, notes=""):
-    """D07：冻结运行配置（在正式实验前调用一次）。"""
+    """D07: freeze the run configuration (called once before the formal experiments)."""
     rows = [{
         "manifest_tag": tag, "frozen_at": __import__("time").strftime("%Y-%m-%d %H:%M:%S"),
         "gen_model": "glm-4-flash", "judge_model": "glm-4.5-flash",
