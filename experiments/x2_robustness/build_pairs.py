@@ -195,7 +195,7 @@ def perturb_subject(q, g, companies, rng):
 def reverse_direction(edge, company_name, g):
     tail = str(edge.get("tail") or "")
     head = str(edge.get("head") or "")
-    rel = str(edge.get("relation") or "关联")
+    _rel = str(edge.get("relation") or "关联")
     actual = gold_direction(g) or str(edge.get("direction") or "%s->%s" % (head, tail))
     # 题干声称 tail→company；与边方向相反
     text = ("有资料称，%s 与 %s 的关系方向是“%s→%s”，即 %s 为来源、%s 为对象。"
@@ -270,7 +270,7 @@ def main():
     rng.shuffle(completion_c)
     rng.shuffle(relation_c)
 
-    selected, used = [], set()
+    _selected, used = [], set()
     picks = {}
     for cname, cands in [
         ("主体替换", [x[0] for x in subject_c]),

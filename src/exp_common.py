@@ -1,6 +1,5 @@
 # -*- coding: utf-8 -*-
 """实验共用框架：数据加载、按企业构建检索器（D0 初始池 / D+ 补充池）、运行清单与断点。"""
-import json
 import os
 import sys
 

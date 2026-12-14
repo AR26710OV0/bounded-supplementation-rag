@@ -163,8 +163,8 @@ python experiments/e2_e4_generation/run_generation.py \
 Backends:
 
 - `ollama` — local server at `OLLAMA_BASE_URL` (default
-  `http://127.0.0.1:11434`), model set by `ZJ_GEN_MODEL`.
-- `zhipu` — hosted endpoint, requires `ZJ_API_KEY` and `ZJ_BASE_URL`.
+  `http://127.0.0.1:11434`), model set by `RAG_GEN_MODEL`.
+- `zhipu` — hosted endpoint, requires `RAG_API_KEY` and `RAG_BASE_URL`.
 
 This path is provided for transparency. The manuscript's numbers come from the
 frozen `data/D09_predictions.jsonl`, not from a fresh run: model nondeterminism,

@@ -55,10 +55,10 @@ def sha256_text(text):
 
 def api_key():
     """Return the API key from the environment; never from a committed file."""
-    key = config.API_KEY or os.environ.get("ZJ_API_KEY", "")
+    key = config.API_KEY or os.environ.get("RAG_API_KEY", "")
     if not key:
         raise RuntimeError(
-            "ZJ_API_KEY is not set. Copy .env.example to .env and export the key "
+            "RAG_API_KEY is not set. Copy .env.example to .env and export the key "
             "before running experiments that call a hosted model."
         )
     return key

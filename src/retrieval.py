@@ -3,7 +3,6 @@
 
 对应论文式(1)：R(d,q) = I(d∈L)/(60+rank_L) + I(d∈V)/(60+rank_V)。
 """
-import math
 import os
 import re
 import sys

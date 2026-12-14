@@ -10,7 +10,6 @@ Both figures are drawn with matplotlib primitives only, so the layout is fully
 reproducible from this file.
 """
 import os
-import sys
 
 import matplotlib
 matplotlib.use("Agg")

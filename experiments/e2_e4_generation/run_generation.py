@@ -11,7 +11,7 @@ M1+ row of Table 3 is therefore a reference value (see README section 5).
 Backends
 --------
 zhipu   hosted chat API (default generation glm-4-flash, judge glm-4.5-flash);
-        requires ZJ_API_KEY.
+        requires RAG_API_KEY.
 ollama  local server at OLLAMA_BASE_URL (default http://127.0.0.1:11434).
 
 Outputs (results/e2 or --out): per_question_<tag>.jsonl, summary_<tag>.jsonl,

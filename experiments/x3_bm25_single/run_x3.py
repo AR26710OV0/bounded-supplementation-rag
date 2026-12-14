@@ -27,7 +27,7 @@ os.makedirs(RESULTS, exist_ok=True)
 sys.path.insert(0, os.path.join(ROOT, "src"))
 sys.path.insert(0, os.path.join(ROOT, "experiments", "e2_e4_generation"))
 
-import common, llm, exp_common, pipeline, retrieval  # noqa: E402
+import common, exp_common, pipeline, retrieval  # noqa: E402
 import run_generation as run_m1m4  # noqa: E402
 
 D05 = os.path.join(DATA, "D05_graph_snapshot.jsonl")

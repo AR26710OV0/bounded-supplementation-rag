@@ -5,7 +5,6 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import common
 
 GAIN = {2: 2.0, 1: 1.0, 0: 0.0}  # 充分=2 部分支持=1 无关=0
 

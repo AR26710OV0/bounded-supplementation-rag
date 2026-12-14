@@ -54,7 +54,7 @@ required to inspect the code paths.
   the original PDF corpus. Those PDFs are third-party documents that cannot be
   redistributed, so the builder is not shipped; the frozen page corpora are.
 - **Model weights.** `bge-base-zh-v1.5` and the reranker are downloaded on first
-  use into `ZJ_MODELS_DIR` (default `./models`, git-ignored). They are not part of
+  use into `RAG_MODELS_DIR` (default `./models`, git-ignored). They are not part of
   this repository.
 - **Private judging sheets.** The human clue-coding sheet behind the Clue P/R/F1
   columns is not redistributable; those cells are reference values.
