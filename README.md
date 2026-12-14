@@ -70,6 +70,18 @@ online supplementation (bounded vs fixed) and citation governance.
 
 `data/D08` is intentionally absent; see §6.
 
+`src/` modules, in the order the pipeline calls them:
+
+| file | role |
+|---|---|
+| `retrieval.py` | tokenisation, BM25 (R1), vector recall (R2), keyword rules (R3), reciprocal rank fusion (R4) |
+| `pipeline.py` | bounded supplementation loop, per-question gap records, citation constraints, run traces |
+| `judge.py` | answer judging (D10): rule-based annotator A, reviewer model as annotator B, and tie-break — the code behind `docs/JUDGING_PROTOCOL.md` |
+| `metrics.py` | Recall@k, nDCG@k, full-evidence-group hit rate, EAcc, ErrIns, clue precision |
+| `llm.py` | hosted chat client with disk cache, rate limiting and per-call cost logging (D11) |
+| `common.py`, `config.py` | paths, JSONL I/O, hashing, traditional–simplified normalisation, runtime settings |
+| `exp_common.py` | shared framework for the experiment scripts (data loading, per-company retrievers) |
+
 ## 3. Quick start
 
 Requires Python 3.11+.
