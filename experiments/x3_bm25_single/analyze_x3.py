@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """X3 summary: per-question CSV, layered-results CSV and paired-test JSON.
 
-Definitions follow X3_预注册卡.md:
+The definitions below are the ones frozen for the manuscript:
 - main metric: overall EAcc over the 272 questions; layers follow gold.answerability
   (initial/supplement/insufficient).
 - three paired comparisons: M1+_bm25 vs M1+_fused, M4_bm25 vs M4_fused (primary), M4_fused vs M1+_fused (reference).

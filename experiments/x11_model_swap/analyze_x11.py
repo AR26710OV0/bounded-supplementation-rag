@@ -2,7 +2,7 @@
 """X11 summary: EAcc and layers for the three arms, citation support under both definitions, interface calls,
 and the cross-model comparison.
 
-Definitions follow X11_预注册卡.md.
+The definitions below are the ones frozen for the manuscript.
 """
 import csv
 import io
@@ -150,7 +150,7 @@ def main():
     def agg(seg, arm):
         s = [byq[q][arm] for q in seg]
         n = len(s)
-        gold_pids_n = ok_n = st_n = any_n = loose_n = 0
+        gold_pids_n = st_n = any_n = loose_n = 0
         off = 0
         calls = defaultdict(int)
         for q in seg:

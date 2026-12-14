@@ -195,7 +195,6 @@ def perturb_subject(q, g, companies, rng):
 def reverse_direction(edge, company_name, g):
     tail = str(edge.get("tail") or "")
     head = str(edge.get("head") or "")
-    _rel = str(edge.get("relation") or "关联")
     actual = gold_direction(g) or str(edge.get("direction") or "%s->%s" % (head, tail))
     # the question claims tail -> company, the opposite of the edge direction
     text = ("有资料称，%s 与 %s 的关系方向是“%s→%s”，即 %s 为来源、%s 为对象。"
@@ -214,7 +213,7 @@ def pending_question(edge, company_name):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(DATA_OUT, "X2_样本清单_120对.csv"))
+    ap.add_argument("--out", default=os.path.join(DATA_OUT, "x2_pairs_120.csv"))
     args = ap.parse_args()
     os.makedirs(DATA_OUT, exist_ok=True)
     rng = random.Random(SEED)
@@ -271,7 +270,7 @@ def main():
     rng.shuffle(completion_c)
     rng.shuffle(relation_c)
 
-    _selected, used = [], set()
+    used = set()
     picks = {}
     for cname, cands in [
         ("主体替换", [x[0] for x in subject_c]),

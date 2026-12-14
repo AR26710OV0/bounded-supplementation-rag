@@ -8,7 +8,7 @@ Arms (2x2, only the retriever changes):
             verification, verbatim check, graph injection, fused retrieval
   M4_bm25   : as above, with retrieval and supplementation on BM25 only
 
-Definitions and frozen items follow X3_预注册卡.md. Generation and judging use a local Ollama qwen3:8b.
+Generation and judging use a local Ollama qwen3:8b; the frozen definitions are the ones used in the manuscript.
 Resume: deduplicate by (question_id, arm); records already on disk are not re-run.
 """
 import argparse
@@ -117,7 +117,7 @@ def main():
     ap.add_argument("--judge", default=JUDGE)
     ap.add_argument("--arms", nargs="*", default=[a[0] for a in ARMS])
     ap.add_argument("--limit", type=int, default=0)
-    ap.add_argument("--out", default=os.path.join(RESULTS, "X3_四臂逐题_原始.jsonl"))
+    ap.add_argument("--out", default=os.path.join(RESULTS, "x3_four_arms_raw.jsonl"))
     args = ap.parse_args()
     MODEL, JUDGE = args.model, args.judge
     run_m1m4.JUDGE = JUDGE
@@ -211,7 +211,7 @@ def main():
             "n_questions": len(qs), "out": args.out, "graph_snapshot": D05,
             "n_graph_edges": len(D["d05"]), "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_min": round((time.time() - t_start) / 60, 1)}
-    json.dump(meta, io.open(os.path.join(RESULTS, "X3_运行元数据.json"), "w", encoding="utf-8"),
+    json.dump(meta, io.open(os.path.join(RESULTS, "x3_run_meta.json"), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     common.log("done: %s (%d new records)" % (args.out, n_done_this))
 

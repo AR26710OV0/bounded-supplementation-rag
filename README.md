@@ -205,7 +205,9 @@ See `CITATION.cff` for the machine-readable form.
   added; `src/judge.py` (rule annotator + reviewer model + tie-break) added;
   `analysis/make_figures.py` replaced by the actual source of the two manuscript
   figures; missing `import sys` in `experiments/x1_page_level/run_two_arms.py`
-  fixed; `ZJ_` environment prefix renamed to `RAG_`; module docstrings, comments,
+  fixed; the environment-variable prefix is now the neutral `RAG_` (the previous
+  project-specific prefix is gone, 0 occurrences left); module docstrings, comments,
   CLI help and log strings translated to English, with prompt and data strings
-  left in Chinese.
+  left in Chinese; default output filenames are now ASCII as well. The whole tree
+  passes `python -m compileall` and `python -m pyflakes` with no findings.
 - **v1.0** (2026-12-12) — first anonymised submission release.

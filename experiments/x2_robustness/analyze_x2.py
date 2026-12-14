@@ -133,7 +133,6 @@ def main():
         m1r, m1ok, n = acc(rows, "M1")
         m4r, m4ok, _ = acc(rows, "M4")
         mrr, mrok, _ = acc(rows, "M4+rule")
-        _y1c = [r["judge_correct"] for r in rows if r["arm"] == "M1"]
         y4c = [r["judge_correct"] for r in rows if r["arm"] == "M4"]
         yrc = [r["judge_correct"] for r in rows if r["arm"] == "M4+rule"]
         mc41 = mcnemar(rows, "M1", "M4")

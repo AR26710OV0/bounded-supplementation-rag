@@ -136,7 +136,7 @@ def main():
     ap.add_argument("--model", default=MODEL)
     ap.add_argument("--judge", default=JUDGE)
     ap.add_argument("--pairs", default=PAIRS)
-    ap.add_argument("--out", default=os.path.join(RESULTS, "X2_三臂逐题_原始.jsonl"))
+    ap.add_argument("--out", default=os.path.join(RESULTS, "x2_three_arms_raw.jsonl"))
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--skip-base", action="store_true")
     args = ap.parse_args()

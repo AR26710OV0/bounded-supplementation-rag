@@ -196,7 +196,7 @@ def main():
             "n_questions": len(qs), "out": args.out, "graph_snapshot": D05,
             "n_graph_edges": len(D["d05"]), "finished_at": time.strftime("%Y-%m-%d %H:%M:%S"),
             "elapsed_min": round((time.time() - t_start) / 60, 1)}
-    json.dump(meta, io.open(os.path.join(RESULTS, "X11_运行元数据_%s.json"
+    json.dump(meta, io.open(os.path.join(RESULTS, "x11_run_meta_%s.json"
                                         % args.model.replace(":", "-")), "w", encoding="utf-8"),
               ensure_ascii=False, indent=1)
     common.log("done: %s (%d new records)" % (args.out, n_this))
