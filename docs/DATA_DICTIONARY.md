@@ -168,16 +168,33 @@ last row with `config == 1`. `D10` mirrors `D09` one-to-one on the same key.
 
 | Directory | Content |
 |---|---|
-| `e1/` | per-question retrieval records for R1–R4 |
+| `e1/` | per-question retrieval records for R1–R4 (+ `e1_v12_bge_small.json`, the R2a arm) |
 | `e5/` | stress-perturbation records and summary |
-| `ext/` | `expansion_eval_v3_per_question.csv` — per-question page-level expansion records (Table 6 source); `expansion_144.json`, `expansion_125.json` keep the v2 summaries and are no longer used for Table 6 |
+| `ext/` | `expansion_eval_v3_per_question.csv` — per-question page-level expansion records (Table 3 in v13.0; Table 6 in the v10 numbering); `expansion_144.json`, `expansion_125.json` keep the v2 summaries and are no longer used |
+| `e7_cost_20261205/` | answer-budget replays and the 60-question cost probe (Table 7 and cost numbers) |
+| `blind_eval_20261205/` | H2 blind human double annotation: blank templates, filled sheets, sealed key (Table S12) |
 | `x1/` | per-question page-level records and per-dataset summary |
 | `x2/` | `raw_per_question.jsonl`, `per_pair.csv`, `summary.json` |
 | `x3/` | `per_question.csv`, `by_layer.csv`, `paired_tests.json` |
 | `x11/` | same layout as `x3/` |
-| `tables/` | reproduced Tables 2–6 and `verification.md` |
+| `tables/` | reproduced Tables 2–6 and `verification.md` (legacy v1.0.1 check) |
 
 ## Expected values (`expected/paper_tables_v10.json`)
 
 Cell values transcribed from the manuscript (v10.0), keyed by table, row and
 column, with a `provenance` flag: `recomputed` or `reference`.
+
+## v13.0 additions
+
+| Path | Content |
+|---|---|
+| `data/v7_work/M1full_config1.jsonl` | 272 M1+ predictions (config 1), same schema as `D09` |
+| `data/v7_work/M1full_config1.ann.jsonl` | 272 M1+ annotations, same schema as `D10` |
+| `results/e1/e1_v12_bge_small.json` | R2a bge-small-zh-v1.5 arm: `summary` + `per_question` (top-10 passage ids per question) |
+| `results/e7_cost_20261205/per_question_{M1full,M2,M4}.jsonl` | 60-question token/latency probe: `prompt_tokens`, `completion_tokens`, `latency_s` per question |
+| `results/e7_cost_20261205/replay_{M2,M4_b1,m4}_per_question.jsonl` | answer-budget replay records: `answer_calls`, `verbatim_calls` per question |
+| `results/blind_eval_20261205/templates/annotator_{A,B}_blank.xlsx` | blank 80-item annotation sheets handed to the two annotators (columns A–E fixed) |
+| `results/blind_eval_20261205/h2_20261218/annotator_{A,B}_filled.xlsx` | the two returned sheets: F = answer agrees with the gold claim (是/否/无法判断), G = cited evidence supports the answer (是/否/无引用/无法判断), H = free-text note |
+| `results/blind_eval_20261205/h2_20261218/blind_key.json` | sealed key: S-id → `question_id`, gold `answerability`, automatic M4/config-1 `auto_eacc` / `auto_substantive` |
+| `analysis/paper_tables_v13.json` | expected cell values transcribed from manuscript v13.0 |
+| `analysis/verification_v13.md` | cell-by-cell report of the clean run (245/245 PASS) |

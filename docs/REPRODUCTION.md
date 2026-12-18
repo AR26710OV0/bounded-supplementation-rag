@@ -30,6 +30,22 @@ pip install -r requirements.txt
 
 ## 2. One-command table reproduction
 
+### v13.0 verifier (Tables 2–8 + Table S12)
+
+```bash
+python analysis/reproduce_all_tables_v13.py
+```
+
+Recomputes the 245 cells of the v13.0 manuscript from the raw frozen records
+(including the two H2 annotation spreadsheets, read with `openpyxl`) and writes
+`analysis/verification_v13.md`. Success criterion:
+
+```
+VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
+```
+
+### Legacy v1.0.1 check (Tables in v10 numbering)
+
 ```bash
 python scripts/reproduce_all_tables.py
 ```
@@ -60,12 +76,21 @@ non-zero.
 ## 3. Figures
 
 ```bash
+python analysis/make_figures_v13.py
+```
+
+Writes the six English vector figures of the v13.0 manuscript to `figures/`
+(`fig_framework_en.pdf`, `fig_pipeline_en.pdf`, `fig_our_results_en.pdf`,
+`fig_comparative_en.pdf`, `fig_qualitative_cases_en.pdf`, `fig_ablation_en.pdf`);
+the numbers are transcribed from the verified tables. Uses only matplotlib; no
+LaTeX installation is required.
+
+```bash
 python analysis/make_figures.py
 ```
 
-Writes `figures/fig_framework_en.pdf|.png` and `figures/fig_pipeline_en.pdf|.png`
-at 300 dpi. Uses only matplotlib; no LaTeX installation is required, although the
-manuscript's camera-ready figures were compiled with XeLaTeX.
+Legacy two-figure script (v1.0.1): writes `figures/fig_framework_en.pdf|.png`
+and `figures/fig_pipeline_en.pdf|.png` at 300 dpi.
 
 ## 4. Individual experiment scripts
 
