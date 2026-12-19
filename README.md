@@ -6,11 +6,11 @@ Science and Technology Innovation Enterprises* (submitted to *Journal of
 Information Science*).
 
 The repository is **anonymised for double-blind review**. It reproduces every
-reported number in Tables 2–8 and Table S12 of the v13.0 manuscript (245
-recomputed cells, 0 reference-only values) and redraws its six vector figures,
-without network access and without any API key. The one-command table check is
-offline; only the optional model-backed reruns need the embedding or generation
-stack.
+reported number in Tables 2–8 and Supplement Tables S12–S13 of the v14.0
+manuscript (454 recomputed cells, 0 reference-only values) and redraws its six
+vector figures, without network access and without any API key. The one-command
+table check is offline; only the optional model-backed reruns need the embedding
+or generation stack.
 
 ---
 
@@ -60,10 +60,14 @@ online supplementation (bounded vs fixed) and citation governance.
 │   ├── x3_bm25_single/             BM25-only four-arm control
 │   └── x11_model_swap/             model-swap re-run (M1+ / M2 / M4)
 ├── analysis/
-│   ├── reproduce_all_tables_v13.py one command -> Tables 2–8 + Table S12 -> verification_v13.md
+│   ├── reproduce_all_tables_v14.py one command -> Tables 2–8 + Tables S12–S13 -> verification_v14.md
+│   ├── paper_tables_v14.json       expected cell values transcribed from manuscript v14.0
+│   ├── verification_v14.md         cell-by-cell report of the last clean run (454/454 PASS)
+│   ├── make_figures_v14.py         redraws all six v14.0 figures with matplotlib
+│   ├── reproduce_all_tables_v13.py previous v13.0 check (Tables 2–8 + Table S12; kept for the record)
 │   ├── paper_tables_v13.json       expected cell values transcribed from manuscript v13.0
-│   ├── verification_v13.md         cell-by-cell report of the last clean run (245/245 PASS)
-│   ├── make_figures_v13.py         redraws all six figures with matplotlib
+│   ├── verification_v13.md         cell-by-cell report of the v13.0 clean run (245/245 PASS)
+│   ├── make_figures_v13.py         redraws the six v13.0 figures
 │   ├── reproduce_all_tables.py     legacy v1.0.1 check (Tables in v10 numbering)
 │   └── make_figures.py             legacy two-figure script
 ├── scripts/
@@ -101,22 +105,24 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate    POSIX: source .venv/bin/activate
 pip install -r requirements.txt
 
+python analysis/reproduce_all_tables_v14.py # v14.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v14.md
+python analysis/make_figures_v14.py         # writes the six v14.0 vector figures to figures/
+# earlier checks (kept for the record):
 python analysis/reproduce_all_tables_v13.py # v13.0: Tables 2–8 + Table S12 -> analysis/verification_v13.md
-python analysis/make_figures_v13.py         # writes the six figures to figures/
-# legacy v1.0.1 check (Tables in v10 numbering):
-python scripts/reproduce_all_tables.py      # -> results/tables/verification.md
+python scripts/reproduce_all_tables.py      # legacy v1.0.1 check -> results/tables/verification.md
 ```
 
-Expected console tail of the v13.0 command:
+Expected console tail of the v14.0 command:
 
 ```
-VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
+VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
 ```
 
-`analysis/verification_v13.md` lists every cell, its recomputed value and the
+`analysis/verification_v14.md` lists every cell, its recomputed value and the
 manuscript value. The verifier additionally reads the two Table S12 annotation
-spreadsheets with `openpyxl`; everything else is plain Python plus `numpy`.
-The legacy command ends with
+spreadsheets with `openpyxl`; everything else is standard library. The v13.0
+command ends with `VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0
+REFERENCE-ONLY.`, and the legacy command ends with
 `**All recomputable cells match the manuscript within tolerance.**`
 
 Tolerance follows the manuscript's reporting precision: 0.05 percentage points
@@ -124,30 +130,33 @@ for percentages, 0.0015 for ratios, 0.006 for round counts.
 
 ## 4. What is reproduced, and how
 
-`python analysis/reproduce_all_tables_v13.py` recomputes **245 cells** of the
-v13.0 manuscript from the raw frozen records and compares each one with
-`analysis/paper_tables_v13.json` (tolerance = the manuscript's reporting
+`python analysis/reproduce_all_tables_v14.py` recomputes **454 cells** of the
+v14.0 manuscript from the raw frozen records and compares each one with
+`analysis/paper_tables_v14.json` (tolerance = the manuscript's reporting
 precision). It exits non-zero if any cell fails; a clean run prints
-`VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0 REFERENCE-ONLY.` and writes
-`analysis/verification_v13.md`.
+`VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.` and writes
+`analysis/verification_v14.md`.
 
-| Manuscript item (v13.0) | Source records | Checks |
+| Manuscript item (v14.0) | Source records | Checks |
 |---|---|---:|
-| Table 2 — main results by enterprise and by layer/task slice | `data/D03`, `D09`, `D10`, `data/v7_work/` | 48 |
-| Table 3 — page-level expansion (144 / 125 sets: all / MH / XD) | `results/ext/expansion_eval_v3_per_question.csv` | 30 |
-| Table 4 — retrieval comparison (R1–R4, R2a bge-small-zh-v1.5) | `results/e1/per_question.jsonl`, `results/e1/e1_v12_bge_small.json` | 21 |
-| Table 5 — comparative end-to-end (M1, M2, M3, M4, M1+) | `data/D09`, `D10`, `data/v7_work/` | 45 |
-| Table 6 — ablation (C, B, G_OFF, NO_DIV, M4, IDEAL) | `data/D09`, `D10` | 33 |
-| Table 7 — answer budget (b0 / b1 / b2) | `data/D09`, `D10`, `results/e7_cost_20261205/replay_*` | 10 |
+| Table 2 — main results by enterprise and by layer/task slice (+ M4 refusal 95% Wilson CI) | `data/D03`, `D09`, `D10`, `data/v7_work/` | 50 |
+| Table 3 — page-level expansion (144 / 125 sets: all / MH / XD) + 95% Wilson CIs | `results/ext/expansion_eval_v3_per_question.csv` | 54 |
+| Table 4 — retrieval comparison (R1–R4, R2a bge-small-zh-v1.5, union) + 95% Wilson CIs | `results/e1/per_question.jsonl`, `results/e1/e1_v12_bge_small.json` | 33 |
+| Table 5 — comparative end-to-end (M1, M2, M3, M4, M1+) + 95% Wilson CIs | `data/D09`, `D10`, `data/v7_work/` | 55 |
+| Table 6 — ablation (C, B, G_OFF, NO_DIV, M4, IDEAL) + 95% Wilson CIs | `data/D09`, `D10` | 47 |
+| Table 7 — answer budget (b0 / b1 / b2) + 95% Wilson CIs | `data/D09`, `D10`, `results/e7_cost_20261205/replay_*` | 16 |
 | Table 8 — stress perturbations | `results/e5/annotations.jsonl`, `data/D10` | 14 |
-| Table S12 — H2 blind human double annotation and auto-judge calibration | `results/blind_eval_20261205/` (two filled sheets, two blank templates, sealed key) | 25 |
+| Table S12 — H2 blind human double annotation: agreement, auto-judge calibration, false-negative mechanism breakdown, post-stratified estimates + bootstrap 95% CIs | `results/blind_eval_20261205/` (two filled sheets, two blank templates, sealed key) | 40 |
+| Table S13 — exact McNemar tests, paired bootstrap 95% CIs and Holm–Bonferroni `p_adj` (e2e / layers / retrieval families) | `data/D09`, `D10`, `results/e1/` | 126 |
 | 60-question cost probe (tokens, latency) | `results/e7_cost_20261205/per_question_*.jsonl` | 11 |
 | Llama-3.1-8B model-swap replication | `results/x11/paired_tests.json` | 8 |
-| Figures 1–6 | `analysis/make_figures_v13.py` (numbers transcribed from the verified tables) | — |
+| Figures 1–6 | `analysis/make_figures_v14.py` (numbers computed from the verified tables) | — |
 
-The legacy v1.0.1 check (`python scripts/reproduce_all_tables.py` →
-`analysis/reproduce_all_tables.py`, Tables in v10 numbering) is kept for the
-record and still passes; its report is `results/tables/verification.md`.
+The earlier v13.0 check (`python analysis/reproduce_all_tables_v13.py` →
+`analysis/verification_v13.md`, 245 cells) and the legacy v1.0.1 check
+(`python scripts/reproduce_all_tables.py` → `analysis/reproduce_all_tables.py`,
+Tables in v10 numbering) are kept for the record and still pass; the v1.0.1
+report is `results/tables/verification.md`.
 
 Key definitions (identical to the manuscript):
 
@@ -160,6 +169,15 @@ Key definitions (identical to the manuscript):
   and whose `supported` flag is true; the denominator differs by arm.
 - **Paraphrase flip** — share of the 45 paraphrase pairs whose `correct` label
   differs from the original question's label at config 1.
+- **H2 blind calibration (Table S12)** — the two annotators label the same
+  80-item sample (58 answerable + 22 insufficient-evidence items). Agreement is
+  raw agreement and Cohen's kappa; auto-judge precision/recall compare the
+  automatic M4/config-1 verdict with the human consensus, and the separate
+  `correct` / `supported` flags in `blind_key.json` split false negatives into
+  citation-support-only, answer-only and both-wrong. Post-stratified estimates
+  reweight the consensus items by the automatic stratum sizes among the 227
+  answerable questions (120 pass / 107 fail) with a 10,000-draw stratified
+  bootstrap 95% CI.
 - **Full-group@k** — share of questions whose required pages all appear among
   the top-k retrieved pages, which is the same as recall@k = 1. (The v10.0
   evaluation script reused the top-10 page set for both the @5 and the @10
@@ -173,8 +191,9 @@ Key definitions (identical to the manuscript):
   blank templates they were filled from and the sealed key are released under
   `results/blind_eval_20261205/`. The key (`h2_20261218/blind_key.json`) maps
   each S-id to its `question_id` and stores the gold `answerability` (from
-  `D03`) and the automatic M4/config-1 judgement (`correct` ∧ `supported`,
-  `substantive`; from `D10`). It was kept sealed while the annotators worked.
+  `D03`) and the automatic M4/config-1 judgement (`correct`, `supported`, their
+  conjunction `auto_eacc`, and `substantive`; from `D10`). It was kept sealed
+  while the annotators worked.
 - **Legacy v1.0.1 script.** `analysis/reproduce_all_tables.py` (kept for the
   record) predates the v13.0 release and carries over the M1+ row, the clue
   P/R/F1 columns and the interface-call counts from
@@ -238,6 +257,20 @@ See `CITATION.cff` for the machine-readable form.
 
 ## 10. Version history
 
+- **v1.4.0** (2026-12-19) — repository aligned with manuscript v14.0.
+  `analysis/reproduce_all_tables_v14.py` + `analysis/paper_tables_v14.json`
+  recompute all 454 cells of Tables 2–8 and Supplement Tables S12–S13 from the
+  raw frozen records (0 reference-only, 0 hard-coded), covering 95% Wilson CIs,
+  exact McNemar tests, paired-bootstrap CIs, Holm–Bonferroni-adjusted p-values,
+  the H2 post-stratified calibration with the false-negative mechanism split,
+  and the Table S13 statistical-test families; `analysis/make_figures_v14.py`
+  redraws the six v14.0 vector figures now shipped in `figures/`;
+  `blind_key.json` gains `auto_correct` / `auto_supported` (from `D10`, M4,
+  config 1). The v13.0 verifier (`analysis/reproduce_all_tables_v13.py`, 245
+  cells) and the legacy v1.0.1 check are kept for the record. `src/judge.py`
+  and `experiments/e1_retrieval_comparison/run_e1_bge_small.py` remain the
+  adapted repository versions; `SHA256SUMS.txt` regenerated. Verified on a
+  clean clone of tag `v1.4.0`: `454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY`.
 - **v1.3.0** (2026-12-18) — repository aligned with manuscript v13.0.
   `analysis/reproduce_all_tables_v13.py` + `analysis/paper_tables_v13.json`
   recompute all 245 cells of Tables 2–8 and Table S12 from the raw frozen records

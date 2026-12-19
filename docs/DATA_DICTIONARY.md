@@ -195,6 +195,20 @@ column, with a `provenance` flag: `recomputed` or `reference`.
 | `results/e7_cost_20261205/replay_{M2,M4_b1,m4}_per_question.jsonl` | answer-budget replay records: `answer_calls`, `verbatim_calls` per question |
 | `results/blind_eval_20261205/templates/annotator_{A,B}_blank.xlsx` | blank 80-item annotation sheets handed to the two annotators (columns A–E fixed) |
 | `results/blind_eval_20261205/h2_20261218/annotator_{A,B}_filled.xlsx` | the two returned sheets: F = answer agrees with the gold claim (是/否/无法判断), G = cited evidence supports the answer (是/否/无引用/无法判断), H = free-text note |
-| `results/blind_eval_20261205/h2_20261218/blind_key.json` | sealed key: S-id → `question_id`, gold `answerability`, automatic M4/config-1 `auto_eacc` / `auto_substantive` |
+| `results/blind_eval_20261205/h2_20261218/blind_key.json` | sealed key: S-id → `question_id`, gold `answerability`, automatic M4/config-1 `auto_eacc` / `auto_substantive` (v13.0), plus `auto_correct` / `auto_supported` (from `D10`, v14.0) |
 | `analysis/paper_tables_v13.json` | expected cell values transcribed from manuscript v13.0 |
 | `analysis/verification_v13.md` | cell-by-cell report of the clean run (245/245 PASS) |
+
+## v14.0 additions
+
+| Path | Content |
+|---|---|
+| `analysis/paper_tables_v14.json` | expected cell values transcribed from manuscript v14.0 (454 checks, Tables 2–8 + Tables S12–S13) |
+| `analysis/verification_v14.md` | cell-by-cell report of the clean run (454/454 PASS) |
+| `results/blind_eval_20261205/h2_20261218/blind_key.json` | each of the 80 items gains `auto_correct` and `auto_supported` (D10, M4, config 1) for the Table S12 false-negative mechanism breakdown |
+| `figures/fig_*_en.pdf` | the six v14.0 vector figures (same filenames as v13.0) |
+
+No new data files are required: the v14.0 verifier reuses the frozen records
+already released with v1.3.0 (`data/v7_work/`, `results/e1/`, `results/ext/`,
+`results/e7_cost_20261205/`, `results/e5/`, `results/x11/` and
+`results/blind_eval_20261205/`).

@@ -30,7 +30,29 @@ pip install -r requirements.txt
 
 ## 2. One-command table reproduction
 
-### v13.0 verifier (Tables 2–8 + Table S12)
+### v14.0 verifier (Tables 2–8 + Tables S12–S13)
+
+```bash
+python analysis/reproduce_all_tables_v14.py
+```
+
+Recomputes the 454 cells of the v14.0 manuscript from the raw frozen records
+(including the two H2 annotation spreadsheets, read with `openpyxl`) and writes
+`analysis/verification_v14.md`. It needs only the standard library plus
+`openpyxl` (no numpy, no network). Success criterion:
+
+```
+VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
+```
+
+The check covers Tables 2–8 with 95% Wilson confidence intervals (plus the M4
+refusal CI), Table S12 (H2 human calibration, post-stratified estimates and the
+false-negative mechanism breakdown) and Table S13 (exact McNemar tests, paired
+bootstrap CIs and Holm–Bonferroni-adjusted p-values for the end-to-end, layer
+and retrieval families), together with the 60-question cost probe and the
+Llama-3.1-8B model-swap replication.
+
+### v13.0 verifier (Tables 2–8 + Table S12; kept for the record)
 
 ```bash
 python analysis/reproduce_all_tables_v13.py
@@ -75,15 +97,28 @@ non-zero.
 
 ## 3. Figures
 
+### v14.0 figures
+
+```bash
+python analysis/make_figures_v14.py
+```
+
+Writes the six English vector figures of the v14.0 manuscript to `figures/`
+(`fig_framework_en.pdf`, `fig_pipeline_en.pdf`, `fig_our_results_en.pdf`,
+`fig_comparative_en.pdf`, `fig_qualitative_cases_en.pdf`, `fig_ablation_en.pdf`);
+the numbers and Wilson CIs are computed from the frozen verified records and the
+data figures use a Times/STIX serif family matching the LaTeX body. Uses only
+matplotlib and numpy; no LaTeX installation is required.
+
+### v13.0 figures
+
 ```bash
 python analysis/make_figures_v13.py
 ```
 
 Writes the six English vector figures of the v13.0 manuscript to `figures/`
-(`fig_framework_en.pdf`, `fig_pipeline_en.pdf`, `fig_our_results_en.pdf`,
-`fig_comparative_en.pdf`, `fig_qualitative_cases_en.pdf`, `fig_ablation_en.pdf`);
-the numbers are transcribed from the verified tables. Uses only matplotlib; no
-LaTeX installation is required.
+(same filenames as above); the numbers are transcribed from the verified tables.
+Uses only matplotlib; no LaTeX installation is required.
 
 ```bash
 python analysis/make_figures.py

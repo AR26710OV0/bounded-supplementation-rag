@@ -7,481 +7,641 @@
    "question_id": "bjsz-q027",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S049": {
    "question_id": "dqxc-q008",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S063": {
    "question_id": "yckj-q022",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S064": {
    "question_id": "yckj-q029",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S015": {
    "question_id": "yjcx-q021",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S052": {
    "question_id": "yjcx-q014",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S025": {
    "question_id": "tjkj-q024",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S018": {
    "question_id": "dqxc-q006",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S042": {
    "question_id": "yjcx-q020",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S023": {
    "question_id": "bjsz-q005",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S024": {
    "question_id": "yckj-q027",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": false
   },
   "S003": {
    "question_id": "jsbg-q003",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S080": {
    "question_id": "bjsz-q001",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S035": {
    "question_id": "stjc-q015",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S020": {
    "question_id": "yckj-q015",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S007": {
    "question_id": "jsbg-q023",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S053": {
    "question_id": "jsbg-q032",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S026": {
    "question_id": "yckj-q031",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S032": {
    "question_id": "hwj-q025",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S036": {
    "question_id": "stjc-q009",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S072": {
    "question_id": "dqxc-q027",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S039": {
    "question_id": "tjkj-q008",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S054": {
    "question_id": "yjcx-q015",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S033": {
    "question_id": "tjkj-q017",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S040": {
    "question_id": "hwj-q032",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S028": {
    "question_id": "tjkj-q018",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S075": {
    "question_id": "jsbg-q019",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S037": {
    "question_id": "bjsz-q024",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S071": {
    "question_id": "lqkj-q022",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S060": {
    "question_id": "tjkj-q020",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S061": {
    "question_id": "tjkj-q034",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S001": {
    "question_id": "stjc-q022",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S074": {
    "question_id": "hwj-q005",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S017": {
    "question_id": "lqkj-q021",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S027": {
    "question_id": "dqxc-q001",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S044": {
    "question_id": "stjc-q006",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S011": {
    "question_id": "tjkj-q023",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S070": {
    "question_id": "tjkj-q030",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S013": {
    "question_id": "stjc-q005",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S076": {
    "question_id": "yckj-q024",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S062": {
    "question_id": "hwj-q020",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S073": {
    "question_id": "yckj-q007",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S056": {
    "question_id": "dqxc-q022",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S002": {
    "question_id": "dqxc-q019",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S012": {
    "question_id": "yjcx-q017",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S004": {
    "question_id": "dqxc-q028",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S010": {
    "question_id": "yjcx-q007",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S043": {
    "question_id": "dqxc-q007",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S059": {
    "question_id": "yckj-q023",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S038": {
    "question_id": "bjsz-q022",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S021": {
    "question_id": "jsbg-q018",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S050": {
    "question_id": "jsbg-q026",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S029": {
    "question_id": "jsbg-q025",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": false
   },
   "S078": {
    "question_id": "stjc-q008",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S045": {
    "question_id": "tjkj-q019",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S055": {
    "question_id": "dqxc-q025",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S006": {
    "question_id": "dqxc-q021",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S079": {
    "question_id": "yckj-q032",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S046": {
    "question_id": "lqkj-q020",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S065": {
    "question_id": "lqkj-q017",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S031": {
    "question_id": "hwj-q031",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S014": {
    "question_id": "stjc-q020",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S077": {
    "question_id": "yjcx-q001",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S008": {
    "question_id": "jsbg-q009",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": false
   },
   "S009": {
    "question_id": "lqkj-q003",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S048": {
    "question_id": "yckj-q003",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S051": {
    "question_id": "yckj-q004",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S057": {
    "question_id": "bjsz-q010",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S034": {
    "question_id": "dqxc-q003",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S068": {
    "question_id": "bjsz-q003",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S067": {
    "question_id": "yjcx-q006",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S030": {
    "question_id": "hwj-q024",
    "answerability": "insufficient",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S058": {
    "question_id": "jsbg-q024",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": false
   },
   "S016": {
    "question_id": "hwj-q004",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S041": {
    "question_id": "jsbg-q031",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S047": {
    "question_id": "stjc-q001",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S069": {
    "question_id": "hwj-q008",
    "answerability": "initial",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": true
   },
   "S005": {
    "question_id": "stjc-q012",
    "answerability": "supplement",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   },
   "S022": {
    "question_id": "hwj-q013",
    "answerability": "supplement",
    "auto_eacc": false,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": false,
+   "auto_supported": false
   },
   "S066": {
    "question_id": "hwj-q002",
    "answerability": "initial",
    "auto_eacc": true,
-   "auto_substantive": false
+   "auto_substantive": false,
+   "auto_correct": true,
+   "auto_supported": true
   }
  }
 }
