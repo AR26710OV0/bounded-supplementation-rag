@@ -30,15 +30,15 @@ pip install -r requirements.txt
 
 ## 2. One-command table reproduction
 
-### v14.0 verifier (Tables 2–8 + Tables S12–S13)
+### v15.0 verifier (Tables 2–8 + Tables S12–S13)
 
 ```bash
-python analysis/reproduce_all_tables_v14.py
+python analysis/reproduce_all_tables_v15.py
 ```
 
-Recomputes the 454 cells of the v14.0 manuscript from the raw frozen records
+Recomputes the 454 cells of the v15.0 manuscript from the raw frozen records
 (including the two H2 annotation spreadsheets, read with `openpyxl`) and writes
-`analysis/verification_v14.md`. It needs only the standard library plus
+`analysis/verification_v15.md`. It needs only the standard library plus
 `openpyxl` (no numpy, no network). Success criterion:
 
 ```
@@ -51,6 +51,19 @@ false-negative mechanism breakdown) and Table S13 (exact McNemar tests, paired
 bootstrap CIs and Holm–Bonferroni-adjusted p-values for the end-to-end, layer
 and retrieval families), together with the 60-question cost probe and the
 Llama-3.1-8B model-swap replication.
+
+### v14.0 verifier (Tables 2–8 + Tables S12–S13; kept for the record)
+
+```bash
+python analysis/reproduce_all_tables_v14.py
+```
+
+Recomputes the same 454 cells of the v14.0 manuscript and writes
+`analysis/verification_v14.md`. Success criterion:
+
+```
+VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
+```
 
 ### v13.0 verifier (Tables 2–8 + Table S12; kept for the record)
 
@@ -97,18 +110,27 @@ non-zero.
 
 ## 3. Figures
 
-### v14.0 figures
+### v15.0 figures
+
+```bash
+python analysis/make_figures_v15.py
+```
+
+Writes the six English vector figures of the v15.0 manuscript to `figures/`
+(`fig_framework_en.pdf`, `fig_pipeline_en.pdf`, `fig_our_results_en.pdf`,
+`fig_comparative_en.pdf`, `fig_qualitative_cases_en.pdf`, `fig_ablation_en.pdf`);
+the numbers and Wilson CIs are computed from the frozen verified records and the
+data figures use a Times/STIX serif family matching the LaTeX body. Uses only
+matplotlib and numpy; no LaTeX installation is required.
+
+### v14.0 figures (kept for the record)
 
 ```bash
 python analysis/make_figures_v14.py
 ```
 
 Writes the six English vector figures of the v14.0 manuscript to `figures/`
-(`fig_framework_en.pdf`, `fig_pipeline_en.pdf`, `fig_our_results_en.pdf`,
-`fig_comparative_en.pdf`, `fig_qualitative_cases_en.pdf`, `fig_ablation_en.pdf`);
-the numbers and Wilson CIs are computed from the frozen verified records and the
-data figures use a Times/STIX serif family matching the LaTeX body. Uses only
-matplotlib and numpy; no LaTeX installation is required.
+(same filenames as above).
 
 ### v13.0 figures
 

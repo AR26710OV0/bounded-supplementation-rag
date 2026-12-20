@@ -6,7 +6,7 @@ Science and Technology Innovation Enterprises* (submitted to *Journal of
 Information Science*).
 
 The repository is **anonymised for double-blind review**. It reproduces every
-reported number in Tables 2–8 and Supplement Tables S12–S13 of the v14.0
+reported number in Tables 2–8 and Supplement Tables S12–S13 of the v15.0
 manuscript (454 recomputed cells, 0 reference-only values) and redraws its six
 vector figures, without network access and without any API key. The one-command
 table check is offline; only the optional model-backed reruns need the embedding
@@ -60,10 +60,14 @@ online supplementation (bounded vs fixed) and citation governance.
 │   ├── x3_bm25_single/             BM25-only four-arm control
 │   └── x11_model_swap/             model-swap re-run (M1+ / M2 / M4)
 ├── analysis/
-│   ├── reproduce_all_tables_v14.py one command -> Tables 2–8 + Tables S12–S13 -> verification_v14.md
+│   ├── reproduce_all_tables_v15.py one command -> Tables 2–8 + Tables S12–S13 -> verification_v15.md
+│   ├── paper_tables_v15.json       expected cell values transcribed from manuscript v15.0
+│   ├── verification_v15.md         cell-by-cell report of the last clean run (454/454 PASS)
+│   ├── make_figures_v15.py         redraws all six v15.0 figures with matplotlib
+│   ├── reproduce_all_tables_v14.py previous v14.0 check (454 cells; kept for the record)
 │   ├── paper_tables_v14.json       expected cell values transcribed from manuscript v14.0
-│   ├── verification_v14.md         cell-by-cell report of the last clean run (454/454 PASS)
-│   ├── make_figures_v14.py         redraws all six v14.0 figures with matplotlib
+│   ├── verification_v14.md         cell-by-cell report of the v14.0 clean run (454/454 PASS)
+│   ├── make_figures_v14.py         redraws the six v14.0 figures
 │   ├── reproduce_all_tables_v13.py previous v13.0 check (Tables 2–8 + Table S12; kept for the record)
 │   ├── paper_tables_v13.json       expected cell values transcribed from manuscript v13.0
 │   ├── verification_v13.md         cell-by-cell report of the v13.0 clean run (245/245 PASS)
@@ -105,24 +109,26 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate    POSIX: source .venv/bin/activate
 pip install -r requirements.txt
 
-python analysis/reproduce_all_tables_v14.py # v14.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v14.md
-python analysis/make_figures_v14.py         # writes the six v14.0 vector figures to figures/
+python analysis/reproduce_all_tables_v15.py # v15.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v15.md
+python analysis/make_figures_v15.py         # writes the six v15.0 vector figures to figures/
 # earlier checks (kept for the record):
+python analysis/reproduce_all_tables_v14.py # v14.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v14.md
 python analysis/reproduce_all_tables_v13.py # v13.0: Tables 2–8 + Table S12 -> analysis/verification_v13.md
 python scripts/reproduce_all_tables.py      # legacy v1.0.1 check -> results/tables/verification.md
 ```
 
-Expected console tail of the v14.0 command:
+Expected console tail of the v15.0 command:
 
 ```
 VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.
 ```
 
-`analysis/verification_v14.md` lists every cell, its recomputed value and the
+`analysis/verification_v15.md` lists every cell, its recomputed value and the
 manuscript value. The verifier additionally reads the two Table S12 annotation
-spreadsheets with `openpyxl`; everything else is standard library. The v13.0
-command ends with `VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0
-REFERENCE-ONLY.`, and the legacy command ends with
+spreadsheets with `openpyxl`; everything else is standard library. The v14.0
+command also ends with 454/454 PASSED, the v13.0 command ends with
+`VERIFICATION COMPLETE: 245/245 PASSED, 0 FAILED, 0 REFERENCE-ONLY.`, and the
+legacy command ends with
 `**All recomputable cells match the manuscript within tolerance.**`
 
 Tolerance follows the manuscript's reporting precision: 0.05 percentage points
@@ -130,14 +136,14 @@ for percentages, 0.0015 for ratios, 0.006 for round counts.
 
 ## 4. What is reproduced, and how
 
-`python analysis/reproduce_all_tables_v14.py` recomputes **454 cells** of the
-v14.0 manuscript from the raw frozen records and compares each one with
-`analysis/paper_tables_v14.json` (tolerance = the manuscript's reporting
+`python analysis/reproduce_all_tables_v15.py` recomputes **454 cells** of the
+v15.0 manuscript from the raw frozen records and compares each one with
+`analysis/paper_tables_v15.json` (tolerance = the manuscript's reporting
 precision). It exits non-zero if any cell fails; a clean run prints
 `VERIFICATION COMPLETE: 454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY.` and writes
-`analysis/verification_v14.md`.
+`analysis/verification_v15.md`.
 
-| Manuscript item (v14.0) | Source records | Checks |
+| Manuscript item (v15.0) | Source records | Checks |
 |---|---|---:|
 | Table 2 — main results by enterprise and by layer/task slice (+ M4 refusal 95% Wilson CI) | `data/D03`, `D09`, `D10`, `data/v7_work/` | 50 |
 | Table 3 — page-level expansion (144 / 125 sets: all / MH / XD) + 95% Wilson CIs | `results/ext/expansion_eval_v3_per_question.csv` | 54 |
@@ -150,10 +156,12 @@ precision). It exits non-zero if any cell fails; a clean run prints
 | Table S13 — exact McNemar tests, paired bootstrap 95% CIs and Holm–Bonferroni `p_adj` (e2e / layers / retrieval families) | `data/D09`, `D10`, `results/e1/` | 126 |
 | 60-question cost probe (tokens, latency) | `results/e7_cost_20261205/per_question_*.jsonl` | 11 |
 | Llama-3.1-8B model-swap replication | `results/x11/paired_tests.json` | 8 |
-| Figures 1–6 | `analysis/make_figures_v14.py` (numbers computed from the verified tables) | — |
+| Figures 1–6 | `analysis/make_figures_v15.py` (numbers computed from the verified tables) | — |
 
-The earlier v13.0 check (`python analysis/reproduce_all_tables_v13.py` →
-`analysis/verification_v13.md`, 245 cells) and the legacy v1.0.1 check
+The v14.0 check (`python analysis/reproduce_all_tables_v14.py` →
+`analysis/verification_v14.md`, 454 cells), the earlier v13.0 check
+(`python analysis/reproduce_all_tables_v13.py` → `analysis/verification_v13.md`,
+245 cells) and the legacy v1.0.1 check
 (`python scripts/reproduce_all_tables.py` → `analysis/reproduce_all_tables.py`,
 Tables in v10 numbering) are kept for the record and still pass; the v1.0.1
 report is `results/tables/verification.md`.
@@ -257,6 +265,16 @@ See `CITATION.cff` for the machine-readable form.
 
 ## 10. Version history
 
+- **v1.5.0** (2026-12-20) — repository aligned with manuscript v15.0.
+  `analysis/reproduce_all_tables_v15.py` + `analysis/paper_tables_v15.json`
+  recompute all 454 cells of Tables 2–8 and Supplement Tables S12–S13 from the
+  raw frozen records (0 reference-only, 0 hard-coded); the verifier resolves the
+  frozen records from the repository root and runs unchanged in both the local
+  workspace and a clean clone. `analysis/make_figures_v15.py` redraws the six
+  v15.0 vector figures now shipped in `figures/`; the v14.0 and v13.0 verifiers
+  are kept for the record. `README.md`, `docs/REPRODUCTION.md`,
+  `docs/DATA_DICTIONARY.md` and `SHA256SUMS.txt` updated. Verified on a clean
+  clone of tag `v1.5.0`: `454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY`.
 - **v1.4.0** (2026-12-19) — repository aligned with manuscript v14.0.
   `analysis/reproduce_all_tables_v14.py` + `analysis/paper_tables_v14.json`
   recompute all 454 cells of Tables 2–8 and Supplement Tables S12–S13 from the
