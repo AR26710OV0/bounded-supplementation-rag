@@ -219,7 +219,8 @@ already released with v1.3.0 (`data/v7_work/`, `results/e1/`, `results/ext/`,
 |---|---|
 | `analysis/paper_tables_v15.json` | expected cell values transcribed from manuscript v15.0 (454 checks, Tables 2–8 + Tables S12–S13) |
 | `analysis/verification_v15.md` | cell-by-cell report of the clean run (454/454 PASS) |
-| `figures/fig_*_en.pdf` | the six v15.0 vector figures (same filenames as v14.0) |
+| `figures/fig_*_en.pdf` | the six vector figures (same filenames as v14.0; refreshed in place to the final-submission editorial layout) |
+| `figures/fig_graphical_abstract_en.pdf` / `.png` | graphical abstract (vector PDF and 300 dpi PNG) |
 
 No new data files are required: the v15.0 verifier reuses the same frozen
 records as v14.0, and `analysis/reproduce_all_tables_v15.py` resolves them from

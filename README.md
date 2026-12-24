@@ -6,11 +6,11 @@ Science and Technology Innovation Enterprises* (submitted to *Journal of
 Information Science*).
 
 The repository is **anonymised for double-blind review**. It reproduces every
-reported number in Tables 2–8 and Supplement Tables S12–S13 of the v15.0
-manuscript (454 recomputed cells, 0 reference-only values) and redraws its six
-vector figures, without network access and without any API key. The one-command
-table check is offline; only the optional model-backed reruns need the embedding
-or generation stack.
+reported number in Tables 2–8 and Supplement Tables S12–S13 of the manuscript
+(454 recomputed cells, 0 reference-only values) and ships its six vector figures
+and graphical abstract in `figures/`, without network access and without any
+API key. The one-command table check is offline; only the optional model-backed
+reruns need the embedding or generation stack.
 
 ---
 
@@ -82,7 +82,7 @@ online supplementation (bounded vs fixed) and citation governance.
 │   ├── e1/                         retrieval per-question records + e1_v12_bge_small.json
 │   ├── e7_cost_20261205/           answer-budget replay and token/latency probe records
 │   └── blind_eval_20261205/        H2 blind double-annotation sheets, blank templates, sealed key
-├── figures/                        six English vector figures (fig_*_en.pdf)
+├── figures/                        six English vector figures (fig_*_en.pdf) + graphical abstract (PDF/PNG)
 └── docs/                           reproduction notes, data dictionary, judging protocol
 ```
 
@@ -111,6 +111,9 @@ pip install -r requirements.txt
 
 python analysis/reproduce_all_tables_v15.py # v15.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v15.md
 python analysis/make_figures_v15.py         # writes the six v15.0 vector figures to figures/
+# Note: the shipped figures/ use the final-submission editorial layout; the script
+# above regenerates the numeric content in the earlier v15.0 layout and will
+# overwrite the six PDFs if run.
 # earlier checks (kept for the record):
 python analysis/reproduce_all_tables_v14.py # v14.0: Tables 2–8 + Tables S12–S13 -> analysis/verification_v14.md
 python analysis/reproduce_all_tables_v13.py # v13.0: Tables 2–8 + Table S12 -> analysis/verification_v13.md
@@ -275,6 +278,10 @@ See `CITATION.cff` for the machine-readable form.
   are kept for the record. `README.md`, `docs/REPRODUCTION.md`,
   `docs/DATA_DICTIONARY.md` and `SHA256SUMS.txt` updated. Verified on a clean
   clone of tag `v1.5.0`: `454/454 PASSED, 0 FAILED, 0 REFERENCE-ONLY`.
+  **2026-12-24 in-place content refresh:** `figures/` updated to the
+  final-submission editorial 6-figure set plus the graphical abstract; the
+  release version and tag remain `v1.5.0`, and all table/verification data are
+  unchanged.
 - **v1.4.0** (2026-12-19) — repository aligned with manuscript v14.0.
   `analysis/reproduce_all_tables_v14.py` + `analysis/paper_tables_v14.json`
   recompute all 454 cells of Tables 2–8 and Supplement Tables S12–S13 from the

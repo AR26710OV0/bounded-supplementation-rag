@@ -123,6 +123,11 @@ the numbers and Wilson CIs are computed from the frozen verified records and the
 data figures use a Times/STIX serif family matching the LaTeX body. Uses only
 matplotlib and numpy; no LaTeX installation is required.
 
+Note: the copy shipped in `figures/` is the final-submission editorial layout
+(six vector figures plus `fig_graphical_abstract_en.pdf` and `.png`);
+`make_figures_v15.py` reproduces the same numeric content in the earlier v15.0
+layout and will overwrite the six PDFs if run.
+
 ### v14.0 figures (kept for the record)
 
 ```bash
